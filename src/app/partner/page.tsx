@@ -139,15 +139,15 @@ export default function PartnerPage() {
   const labelCls = "text-xs font-bold text-zinc-500 uppercase tracking-wide";
 
   return (
-    <main className="flex-1 py-12">
+    <main className="flex-1 py-8 sm:py-12">
       <Container>
-        <div className="grid gap-10 md:grid-cols-2">
+        <div className="grid gap-8 lg:gap-10 lg:grid-cols-2">
           {/* Left info column */}
           <div>
             <div className="inline-flex items-center gap-2 rounded-full bg-violet-50 border border-violet-200 px-3 py-1 text-xs font-bold text-violet-700 mb-4">
               🎪 Partner Registration
             </div>
-            <h1 className="text-3xl font-black tracking-tight text-zinc-900">
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900">
               List Your Service on Evigo
             </h1>
             <p className="mt-3 text-sm font-semibold text-zinc-500 leading-relaxed">
@@ -155,9 +155,9 @@ export default function PartnerPage() {
               live after review.
             </p>
 
-            <div className="mt-6 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
+            <div className="mt-6 rounded-2xl border border-zinc-200 bg-white p-4 sm:p-5 shadow-sm">
               <div className="text-sm font-black text-zinc-800">✅ Allowed services</div>
-              <ul className="mt-3 grid grid-cols-2 gap-2">
+              <ul className="mt-3 grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
                 {SERVICE_CATEGORIES.map((c) => (
                   <li
                     key={c}
@@ -189,7 +189,7 @@ export default function PartnerPage() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm">
+          <div className="rounded-3xl border border-zinc-200 bg-white p-4 sm:p-6 shadow-sm">
             <div className="text-base font-black text-zinc-900 mb-5">
               Partner Registration Form
             </div>

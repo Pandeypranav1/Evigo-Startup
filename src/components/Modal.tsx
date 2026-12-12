@@ -31,7 +31,7 @@ export function Modal({
         className="absolute inset-0 bg-black/50"
         onClick={onClose}
       />
-      <div className="relative w-full max-w-xl overflow-hidden rounded-2xl bg-white shadow-xl">
+      <div className="relative w-full max-w-xl max-h-[90dvh] flex flex-col overflow-hidden rounded-2xl bg-white shadow-xl">
         <div className="flex items-center justify-between border-b border-zinc-200 px-5 py-4">
           <div className="text-base font-bold">{title}</div>
           <button
@@ -42,7 +42,7 @@ export function Modal({
             Close
           </button>
         </div>
-        <div className="p-5">{children}</div>
+        <div className="overflow-y-auto overscroll-contain p-4 sm:p-5">{children}</div>
       </div>
     </div>
   );

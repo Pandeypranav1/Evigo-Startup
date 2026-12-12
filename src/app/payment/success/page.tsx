@@ -66,23 +66,23 @@ function PaymentSuccessContent() {
     <main className="flex-1 py-10 bg-zinc-50 min-h-[90vh]">
       <Container>
         <div className="max-w-2xl mx-auto">
-          <div className="rounded-[28px] border border-emerald-200 bg-white p-8 shadow-sm">
+          <div className="rounded-[24px] sm:rounded-[28px] border border-emerald-200 bg-white p-5 sm:p-8 shadow-sm">
             <div className="flex flex-col items-center gap-6 text-center">
               <div className="w-20 h-20 rounded-full bg-emerald-100 flex items-center justify-center">
                 <span className="text-4xl">✅</span>
               </div>
 
               <div>
-                <h1 className="text-3xl font-black text-zinc-900">Payment Successful!</h1>
+                <h1 className="text-2xl sm:text-3xl font-black text-zinc-900">Payment Successful!</h1>
                 <p className="mt-2 text-sm font-medium text-zinc-600">
                   Your payment has been processed successfully
                 </p>
               </div>
 
               {payment && (
-                <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-zinc-50 p-5 text-left">
+                <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-zinc-50 p-4 sm:p-5 text-left">
                   <div className="space-y-3">
-                    <div className="flex justify-between items-center">
+                    <div className="flex flex-wrap justify-between items-center gap-2">
                       <span className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-400">Payment ID</span>
                       <span className="text-xs font-mono font-bold text-zinc-900">#{String(payment.id).slice(-8).toUpperCase()}</span>
                     </div>

@@ -57,14 +57,14 @@ const WHAT_WE_DO = [
 
 export default function AboutPage() {
   return (
-    <main className="flex-1 overflow-hidden bg-[#fffdfb] text-[#17213b]">
+    <main className="flex-1 overflow-x-clip bg-[#fffdfb] text-[#17213b]">
       {/* HERO */}
       <section className="relative isolate">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-violet-100/70 blur-3xl"
         />
-        <Container className="relative grid items-center gap-9 py-12 sm:py-16 lg:min-h-[470px] lg:grid-cols-[0.88fr_1.12fr] lg:gap-10 lg:py-14">
+        <Container className="relative grid items-center gap-9 py-10 sm:py-16 lg:min-h-[470px] lg:grid-cols-[0.88fr_1.12fr] lg:gap-10 lg:py-14">
           <ScrollReveal animation="fade-right">
             <div className="max-w-xl">
               <span className="inline-flex items-center gap-2 rounded-full bg-violet-100 px-4 py-2 text-xs font-bold text-violet-800">
@@ -72,7 +72,7 @@ export default function AboutPage() {
                 About Evigo
               </span>
 
-              <h1 className="mt-6 font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#17213b] sm:text-5xl xl:text-[3.65rem]">
+              <h1 className="mt-5 font-serif text-3xl font-bold leading-[1.1] tracking-tight text-[#17213b] sm:mt-6 sm:text-5xl xl:text-[3.65rem]">
                 Connecting People,
                 <br />
                 Events and{" "}
@@ -177,10 +177,10 @@ export default function AboutPage() {
       </section>
 
       {/* MISSION BANNER */}
-      <section id="mission" className="px-4 pb-12 pt-10 sm:px-6 sm:pb-16">
+      <section id="mission" className="pb-12 pt-8 sm:pb-16 sm:pt-10">
         <Container>
           <ScrollReveal animation="fade-up">
-            <div className="relative isolate overflow-hidden rounded-[1.75rem] bg-gradient-to-r from-[#32135f] via-[#482078] to-[#612b88] px-6 py-9 text-white shadow-lg shadow-violet-200/70 sm:px-10 sm:py-11 lg:px-12">
+            <div className="relative isolate overflow-hidden rounded-[1.5rem] sm:rounded-[1.75rem] bg-gradient-to-r from-[#32135f] via-[#482078] to-[#612b88] px-5 py-8 text-white shadow-lg shadow-violet-200/70 sm:px-10 sm:py-11 lg:px-12">
               <div
                 aria-hidden="true"
                 className="absolute -right-16 -top-24 -z-10 h-64 w-64 rounded-full bg-fuchsia-400/15 blur-3xl"

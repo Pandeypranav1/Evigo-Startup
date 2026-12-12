@@ -172,7 +172,7 @@ export default function AdminPaymentsPage() {
 
   return (
     <div className="container mx-auto py-8 px-4">
-      <div className="flex justify-between items-center mb-8">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-8">
         <div>
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Payment Management</h1>
           <p className="text-gray-600 dark:text-gray-400 mt-2">
@@ -186,7 +186,7 @@ export default function AdminPaymentsPage() {
       </div>
 
       <div className="mb-6">
-        <div className="flex space-x-4 border-b">
+        <div className="flex gap-4 border-b overflow-x-auto pb-px">
           <button
             onClick={() => setActiveTab('overview')}
             className={`pb-2 px-4 ${activeTab === 'overview' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
@@ -404,7 +404,7 @@ export default function AdminPaymentsPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-4 pt-4 border-t">
+                <div className="grid grid-cols-1 min-[380px]:grid-cols-3 gap-3 sm:gap-4 pt-4 border-t">
                   <div>
                     <p className="text-sm text-gray-600 dark:text-gray-400">Transactions</p>
                     <p className="font-medium">{gateway.today_usage?.transaction_count || 0}</p>

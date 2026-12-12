@@ -161,7 +161,7 @@ export default function AdminProviderReviewPage() {
                     <div className="text-sm font-semibold text-zinc-500">Signed in as {user.email}</div>
                 </div>
 
-                <div className="grid gap-4 md:grid-cols-5">
+                <div className="grid gap-3 sm:gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
                     {[
                         { label: "Total", value: summary.total, accent: "violet" },
                         { label: "Pending", value: summary.pending, accent: "amber" },
@@ -222,7 +222,7 @@ export default function AdminProviderReviewPage() {
                                             <span className="rounded-full bg-zinc-100 px-2.5 py-1">Verified: {provider.is_verified ? "Yes" : "No"}</span>
                                         </div>
                                         <div className="text-sm text-zinc-600">
-                                            <div>Email: {provider.email || "N/A"}</div>
+                                            <div className="break-all">Email: {provider.email || "N/A"}</div>
                                             <div>Phone: {provider.phone || "N/A"}</div>
                                             <div>Starting Price: {provider.starting_price != null ? `₹${Number(provider.starting_price).toLocaleString("en-IN")}` : "N/A"}</div>
                                             <div>Experience: {provider.experience_years != null ? `${provider.experience_years} years` : "N/A"}</div>
@@ -285,7 +285,7 @@ export default function AdminProviderReviewPage() {
 
             {selectedProvider && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-                    <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl">
+                    <div className="max-h-[90dvh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-3xl bg-white p-4 sm:p-6 shadow-2xl">
                         <div className="mb-5 flex items-center justify-between gap-4">
                             <div>
                                 <div className="text-xs font-black uppercase tracking-[0.2em] text-violet-600">Provider Application</div>

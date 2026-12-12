@@ -235,7 +235,7 @@ export default function Home() {
         ),
     })).filter((item) => item.destination);
     return (
-        <main className="flex-1 overflow-hidden bg-white text-slate-900">
+        <main className="flex-1 overflow-x-clip bg-white text-slate-900">
 
             {/* HERO SECTION */}
             <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#fbfaff] via-white to-[#edf8ff]">
@@ -250,16 +250,16 @@ export default function Home() {
                 />
 
                 {/* Wider hero container reduces the empty space on both sides. */}
-                <div className="relative mx-auto grid w-full max-w-[1520px] items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:min-h-[650px] lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] lg:gap-10 lg:px-10 lg:py-16 xl:gap-14 xl:px-14 2xl:px-16">
+                <div className="relative mx-auto grid w-full max-w-[1520px] items-center gap-10 px-4 py-10 sm:px-8 sm:py-16 lg:min-h-[650px] lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] lg:gap-10 lg:px-10 lg:py-16 xl:gap-14 xl:px-14 2xl:px-16">
                     {/* Hero content */}
-                    <div className="relative z-10 mx-auto w-full max-w-[650px] lg:mx-0">
-                        <span className="inline-flex items-center gap-2 rounded-full border border-violet-100 bg-white/90 px-4 py-2 text-xs font-bold text-violet-700 shadow-sm shadow-violet-100/70 backdrop-blur">
-                            <span className="h-2 w-2 rounded-full bg-orange-500" />
+                    <div className="relative z-10 mx-auto w-full max-w-[650px] min-w-0 lg:mx-0">
+                        <span className="inline-flex items-center gap-2 rounded-full border border-violet-100 bg-white/90 px-3.5 py-2 text-xs font-bold text-violet-700 shadow-sm shadow-violet-100/70 backdrop-blur sm:px-4">
+                            <span className="h-2 w-2 shrink-0 rounded-full bg-orange-500" />
                             Your Bihar Experience Partner
                         </span>
 
-                        <h1 className="mt-6 max-w-2xl text-[clamp(2.75rem,4.2vw,4.15rem)] font-black leading-[1.04] tracking-[-0.045em] text-[#17233d]">
-                            Discover, Plan&nbsp;&amp;
+                        <h1 className="mt-5 max-w-2xl text-[clamp(2rem,7.2vw,4.15rem)] font-black leading-[1.06] tracking-[-0.04em] text-[#17233d] sm:mt-6 sm:text-[clamp(2.75rem,4.2vw,4.15rem)] sm:leading-[1.04] sm:tracking-[-0.045em]">
+                            Discover, Plan &amp;
                             <span className="mt-1 block bg-gradient-to-r from-violet-700 via-violet-600 to-indigo-500 bg-clip-text pb-1 text-transparent">
                                 Experience Bihar
                             </span>
@@ -333,15 +333,15 @@ export default function Home() {
                         </div>
 
                         {/* Floating destination label */}
-                        <div className="absolute -bottom-1 right-1 flex max-w-[calc(100%-1rem)] items-center gap-3 rounded-2xl border border-white/90 bg-white/95 px-4 py-3 shadow-[0_16px_40px_rgba(31,41,55,0.16)] backdrop-blur sm:bottom-0 sm:right-2 sm:px-5">
-                            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-violet-100 text-xl">
+                        <div className="absolute -bottom-1 right-1 flex max-w-[calc(100%-0.5rem)] items-center gap-2.5 rounded-2xl border border-white/90 bg-white/95 px-3 py-2.5 shadow-[0_16px_40px_rgba(31,41,55,0.16)] backdrop-blur sm:bottom-0 sm:right-2 sm:gap-3 sm:px-5 sm:py-3">
+                            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-violet-100 text-lg sm:h-10 sm:w-10 sm:text-xl">
                                 ⌖
                             </span>
                             <span className="min-w-0">
                                 <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">
                                     Explore Bihar
                                 </span>
-                                <span className="block whitespace-nowrap text-xs font-extrabold text-slate-800 sm:text-sm">
+                                <span className="block text-xs font-extrabold leading-tight text-slate-800 sm:text-sm">
                                     Heritage • Culture • Nature
                                 </span>
                             </span>
@@ -443,7 +443,7 @@ export default function Home() {
                         </div>
                     </div>
 
-                    <div className="relative grid gap-4 sm:grid-cols-2 xl:grid-cols-3 xl:gap-5">
+                    <div className="relative grid gap-4 md:grid-cols-2 xl:grid-cols-3 xl:gap-5">
                         {SERVICE_CATEGORIES.map((category) => {
                             const details = EVENT_CATEGORY_DETAILS[category];
                             const categoryName = String(category);
@@ -502,10 +502,10 @@ export default function Home() {
                                 <Link
                                     key={category}
                                     href={href}
-                                    className={`group relative isolate flex min-h-[238px] overflow-hidden rounded-[1.65rem] border border-white/90 bg-gradient-to-br ${theme.panel} shadow-[0_10px_30px_rgba(35,30,70,0.07)] ring-1 ring-slate-200/50 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_rgba(35,30,70,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500`}
+                                    className={`group relative isolate flex flex-col min-[420px]:flex-row min-[420px]:min-h-[224px] sm:min-h-[238px] overflow-hidden rounded-[1.5rem] sm:rounded-[1.65rem] border border-white/90 bg-gradient-to-br ${theme.panel} shadow-[0_10px_30px_rgba(35,30,70,0.07)] ring-1 ring-slate-200/50 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_rgba(35,30,70,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500`}
                                 >
-                                    <div className="relative z-10 flex w-[59%] flex-col items-start p-5 sm:p-5">
-                                        <span className={`grid h-11 w-11 place-items-center rounded-2xl shadow-lg ${theme.icon}`}>
+                                    <div className="relative order-2 min-[420px]:order-1 z-10 flex w-full min-[420px]:w-[59%] flex-col items-start p-4 sm:p-5">
+                                        <span className={`grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl shadow-lg ${theme.icon}`}>
                                             <EventServiceIcon category={categoryName} />
                                         </span>
 
@@ -517,7 +517,7 @@ export default function Home() {
                                             {details.title}
                                         </p>
 
-                                        <p className="mt-2 line-clamp-2 text-xs leading-5 text-slate-600 sm:text-sm">
+                                        <p className="mt-1.5 mb-3 line-clamp-2 text-xs leading-5 text-slate-600 sm:text-sm">
                                             {CATEGORY_TAGLINE[category]}
                                         </p>
 
@@ -526,13 +526,13 @@ export default function Home() {
                                         </span>
                                     </div>
 
-                                    <div className="absolute inset-y-0 right-0 w-[45%] overflow-hidden">
-                                        <div className={`absolute -left-10 top-1/2 z-10 h-[125%] w-20 -translate-y-1/2 rounded-full ${theme.glow} blur-xl`} />
+                                    <div className="relative order-1 min-[420px]:order-2 h-40 w-full min-[420px]:h-auto min-[420px]:absolute min-[420px]:inset-y-0 min-[420px]:right-0 min-[420px]:w-[45%] overflow-hidden">
+                                        <div className={`hidden min-[420px]:block absolute -left-10 top-1/2 z-10 h-[125%] w-20 -translate-y-1/2 rounded-full ${theme.glow} blur-xl`} />
                                         <Image
                                             src={CATEGORY_IMAGE[category]}
                                             alt={`${categoryName} services in Bihar`}
                                             fill
-                                            sizes="(max-width: 640px) 42vw, (max-width: 1280px) 24vw, 180px"
+                                            sizes="(max-width: 420px) 100vw, (max-width: 1280px) 30vw, 200px"
                                             className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110"
                                         />
                                         <div className="absolute inset-0 bg-gradient-to-r from-black/5 via-transparent to-black/10" />
@@ -571,7 +571,7 @@ export default function Home() {
                                 </svg>
                                 Explore Bihar
                             </span>
-                            <h2 id="travel-heading" className="mt-4 text-4xl font-black tracking-[-0.045em] text-[#17233d] sm:text-5xl">
+                            <h2 id="travel-heading" className="mt-4 text-3xl font-black tracking-[-0.04em] text-[#17233d] sm:text-5xl sm:tracking-[-0.045em]">
                                 Discover <span className="relative inline-block bg-gradient-to-r from-violet-700 to-fuchsia-600 bg-clip-text text-transparent">
                                     Bihar
                                     <span className="absolute -bottom-1 left-0 h-1 w-full rounded-full bg-violet-300/80" />
@@ -604,7 +604,7 @@ export default function Home() {
                                 {/* Featured destination */}
                                 <Link
                                     href={`/services/tourism?district=${encodeURIComponent(featured.district)}`}
-                                    className="group relative isolate min-h-[430px] overflow-hidden rounded-[1.8rem] bg-slate-900 shadow-[0_22px_55px_rgba(64,40,110,0.18)] ring-1 ring-white/80 sm:min-h-[500px] lg:min-h-[510px]"
+                                    className="group relative isolate min-h-[340px] overflow-hidden rounded-[1.5rem] sm:rounded-[1.8rem] bg-slate-900 shadow-[0_22px_55px_rgba(64,40,110,0.18)] ring-1 ring-white/80 sm:min-h-[450px] lg:min-h-[510px]"
                                 >
                                     <TourismImage
                                         src={featured.destination!.img}
@@ -614,23 +614,23 @@ export default function Home() {
                                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                                     />
                                     <div className="absolute inset-0 bg-gradient-to-t from-[#090d1d]/95 via-[#090d1d]/25 to-transparent" />
-                                    <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/95 px-4 py-2 text-xs font-extrabold text-violet-800 shadow-lg backdrop-blur">
+                                    <span className="absolute left-4 top-4 sm:left-5 sm:top-5 inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/95 px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-extrabold text-violet-800 shadow-lg backdrop-blur">
                                         <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                                             <path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" />
                                         </svg>
                                         Featured Destination
                                     </span>
-                                    <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+                                    <div className="absolute inset-x-0 bottom-0 p-5 pb-8 sm:p-8">
                                         <span className="text-xs font-bold uppercase tracking-[0.16em] text-violet-200">
                                             {featured.category}
                                         </span>
-                                        <h3 className="mt-2 text-3xl font-black tracking-tight text-white sm:text-4xl">
+                                        <h3 className="mt-2 text-2xl font-black tracking-tight text-white sm:text-4xl">
                                             {featured.name}
                                         </h3>
-                                        <p className="mt-3 max-w-md text-sm leading-6 text-white/85 sm:text-base">
+                                        <p className="mt-2.5 sm:mt-3 max-w-md text-sm leading-6 text-white/85 sm:text-base">
                                             Discover the heritage, stories and memorable places that make this destination special.
                                         </p>
-                                        <span className="mt-5 inline-flex min-h-11 items-center gap-3 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 px-5 text-sm font-extrabold text-white shadow-lg shadow-violet-950/25 transition group-hover:gap-4">
+                                        <span className="mt-4 sm:mt-5 inline-flex min-h-11 items-center gap-3 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 px-5 text-sm font-extrabold text-white shadow-lg shadow-violet-950/25 transition group-hover:gap-4">
                                             Explore {featured.name} <span aria-hidden="true">→</span>
                                         </span>
                                     </div>
@@ -643,12 +643,12 @@ export default function Home() {
                                 </Link>
 
                                 {/* Supporting destinations */}
-                                <div className="grid grid-cols-2 gap-3 sm:grid-cols-6 sm:gap-4">
+                                <div className="grid grid-cols-1 min-[375px]:grid-cols-2 gap-3 sm:grid-cols-6 sm:gap-4">
                                     {others.map(({ district, name, category, destination }, index) => (
                                         <Link
                                             key={district}
                                             href={`/services/tourism?district=${encodeURIComponent(district)}`}
-                                            className={`group overflow-hidden rounded-[1.45rem] border border-white bg-white/90 shadow-[0_12px_30px_rgba(64,40,110,0.10)] ring-1 ring-violet-100/80 transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(64,40,110,0.16)] ${index < 3 ? "sm:col-span-2" : "sm:col-span-3"}`}
+                                            className={`group overflow-hidden rounded-[1.25rem] sm:rounded-[1.45rem] border border-white bg-white/90 shadow-[0_12px_30px_rgba(64,40,110,0.10)] ring-1 ring-violet-100/80 transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(64,40,110,0.16)] ${index < 3 ? "sm:col-span-2" : "sm:col-span-3"}`}
                                         >
                                             <div className="relative aspect-[1.65/1] overflow-hidden bg-slate-100">
                                                 <TourismImage
@@ -665,11 +665,11 @@ export default function Home() {
                                                     <span className="block truncate text-[10px] font-bold uppercase tracking-wide text-violet-700 sm:text-[11px]">
                                                         {category}
                                                     </span>
-                                                    <h3 className="mt-1 truncate text-base font-black text-[#17233d] sm:text-lg">
+                                                    <h3 className="mt-1 truncate text-sm font-black text-[#17233d] sm:text-lg">
                                                         {name}
                                                     </h3>
                                                 </div>
-                                                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-violet-100 text-lg font-bold text-violet-700 transition group-hover:bg-violet-700 group-hover:text-white">
+                                                <span className="grid h-7 w-7 sm:h-8 sm:w-8 shrink-0 place-items-center rounded-full bg-violet-100 text-base sm:text-lg font-bold text-violet-700 transition group-hover:bg-violet-700 group-hover:text-white">
                                                     →
                                                 </span>
                                             </div>
@@ -680,8 +680,8 @@ export default function Home() {
                         );
                     })()}
 
-                    <div className="mt-8 flex flex-col items-stretch gap-5 rounded-[1.6rem] border border-violet-100 bg-white/70 p-4 shadow-[0_12px_35px_rgba(64,40,110,0.06)] backdrop-blur sm:flex-row sm:items-center sm:justify-between sm:p-5">
-                        <div className="grid flex-1 grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-3">
+                    <div className="mt-8 flex flex-col items-stretch gap-5 rounded-[1.6rem] border border-violet-100 bg-white/70 p-4 shadow-[0_12px_35px_rgba(64,40,110,0.06)] backdrop-blur md:flex-row md:items-center md:justify-between sm:p-5">
+                        <div className="grid flex-1 grid-cols-1 min-[440px]:grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-3">
                             {[
                                 { icon: "⌂", title: "Spiritual Sites", detail: "Famous religious destinations" },
                                 { icon: "▤", title: "Rich Heritage", detail: "Ancient history & monuments" },
@@ -830,7 +830,7 @@ export default function Home() {
                         </article>
 
                         {/* FaabCab transport feature */}
-                        <article className="group relative isolate min-h-[430px] overflow-hidden rounded-[2rem] bg-[#21134d] text-white shadow-[0_20px_55px_rgba(50,25,100,0.22)] ring-1 ring-white/70 transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_65px_rgba(50,25,100,0.28)]">
+                        <article className="group relative isolate min-h-[380px] sm:min-h-[430px] overflow-hidden rounded-[2rem] bg-[#21134d] text-white shadow-[0_20px_55px_rgba(50,25,100,0.22)] ring-1 ring-white/70 transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_65px_rgba(50,25,100,0.28)]">
                             <Image
                                 src="/faabcab-vehicle.jpg"
                                 alt="FaabCab transport vehicle"
@@ -839,10 +839,10 @@ export default function Home() {
                                 sizes="(max-width: 1280px) 100vw, 50vw"
                                 className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.035]"
                             />
-                            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(31,17,72,0.98)_0%,rgba(39,22,83,0.94)_42%,rgba(39,22,83,0.58)_67%,rgba(20,18,45,0.10)_100%)]" />
+                            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(31,17,72,0.96)_0%,rgba(39,22,83,0.90)_65%,rgba(20,18,45,0.68)_100%)] sm:bg-[linear-gradient(90deg,rgba(31,17,72,0.98)_0%,rgba(39,22,83,0.94)_42%,rgba(39,22,83,0.58)_67%,rgba(20,18,45,0.10)_100%)]" />
                             <div className="absolute inset-0 bg-gradient-to-t from-[#1d1245]/45 via-transparent to-white/5" />
 
-                            <div className="relative z-10 flex min-h-[430px] max-w-[590px] flex-col justify-center p-6 sm:p-8 lg:p-9">
+                            <div className="relative z-10 flex min-h-[380px] sm:min-h-[430px] max-w-[590px] flex-col justify-center p-5 sm:p-8 lg:p-9">
                                 <span className="inline-flex w-fit items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-orange-300 sm:text-xs">
                                     <span className="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-violet-200 ring-1 ring-white/15">
                                         <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -854,7 +854,7 @@ export default function Home() {
                                     Transport Partner
                                 </span>
 
-                                <h3 className="mt-4 text-4xl font-black tracking-[-0.045em] sm:text-5xl">
+                                <h3 className="mt-4 text-3xl font-black tracking-[-0.045em] sm:text-5xl">
                                     FaabCab
                                 </h3>
                                 <div className="mt-3 h-1 w-28 rounded-full bg-gradient-to-r from-orange-300 via-fuchsia-400 to-violet-400" />
@@ -862,7 +862,7 @@ export default function Home() {
                                     Explore transport options for your journeys across Bihar. Submit an enquiry to discuss your route and requirements.
                                 </p>
 
-                                <ul className="mt-5 grid max-w-[440px] grid-cols-2 gap-2 text-xs font-bold text-white/95 sm:text-sm">
+                                <ul className="mt-5 grid max-w-[440px] grid-cols-1 min-[380px]:grid-cols-2 gap-2 text-xs font-bold text-white/95 sm:text-sm">
                                     {[
                                         { label: "Inter-city travel", icon: "↗" },
                                         { label: "Airport travel enquiries", icon: "✈" },

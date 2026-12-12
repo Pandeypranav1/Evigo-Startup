@@ -168,12 +168,12 @@ function PhotoLightbox({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl rounded-2xl overflow-hidden"
+        className="relative w-full max-w-2xl max-h-[92dvh] overflow-y-auto overscroll-contain rounded-2xl"
         style={{ border: "1px solid rgba(255,255,255,0.15)", background: "#09090b" }}
         onClick={(e) => e.stopPropagation()}
       >
         <div
-          className="flex items-center justify-between px-5 py-4 border-b"
+          className="flex items-center justify-between gap-3 px-4 py-3 sm:px-5 sm:py-4 border-b"
           style={{ borderColor: "rgba(255,255,255,0.1)" }}
         >
           <div>
@@ -194,7 +194,7 @@ function PhotoLightbox({
           </button>
         </div>
 
-        <div className="relative" style={{ height: 380 }}>
+        <div className="relative h-[240px] sm:h-[380px]">
           <Image
             src={photos[photoIdx]}
             alt={`${partner.name} — photo ${photoIdx + 1}`}
@@ -351,7 +351,7 @@ export function NearbyHotelsV2() {
   return (
     <>
       <div
-        className="rounded-3xl p-6 sm:p-8 md:p-10 w-full"
+        className="rounded-3xl p-4 sm:p-8 md:p-10 w-full"
         style={{
           background: "#09090b",
           border: "1px solid rgba(255,255,255,0.1)",

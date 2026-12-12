@@ -105,7 +105,7 @@ export function ComboBookingModal({ pack, onClose, onBookingSuccess }: ComboBook
       className="fixed inset-0 z-[90] flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm sm:p-6 overflow-y-auto"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="relative my-8 max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-violet-100 bg-white text-slate-800 shadow-2xl">
+      <div className="relative my-4 sm:my-8 max-h-[92dvh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-2xl sm:rounded-3xl border border-violet-100 bg-white text-slate-800 shadow-2xl">
         {/* Close Button */}
         <button
           type="button"
@@ -130,8 +130,8 @@ export function ComboBookingModal({ pack, onClose, onBookingSuccess }: ComboBook
                 creditClassName="text-[10px] leading-4 text-white/90"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/30 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                <div className="flex items-center gap-2">
+              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-8">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-violet-900 shadow-sm backdrop-blur-md">
                     {meta.icon} {pack.category}
                   </span>
@@ -139,14 +139,14 @@ export function ComboBookingModal({ pack, onClose, onBookingSuccess }: ComboBook
                     📍 {pack.city}
                   </span>
                 </div>
-                <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">
+                <h2 className="mt-2 text-xl font-black text-white sm:text-3xl">
                   {pack.name}
                 </h2>
               </div>
             </div>
 
             {/* Content Body */}
-            <div className="p-6 sm:p-8 space-y-6">
+            <div className="p-4 sm:p-8 space-y-6">
               {/* Description */}
               <div>
                 <p className="text-sm leading-relaxed text-slate-600">

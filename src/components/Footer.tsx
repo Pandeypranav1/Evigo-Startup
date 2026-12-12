@@ -162,16 +162,16 @@ export function Footer() {
 
       <PageContainer className="relative pb-0 pt-12 sm:pt-16">
         {/* Main footer panel */}
-        <div className="relative overflow-hidden rounded-t-[30px] border border-[#eee2f6] bg-white/85 px-6 py-9 shadow-[0_12px_50px_rgba(82,43,125,0.07)] sm:px-9 sm:py-11 lg:px-10">
-          <div className="relative z-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.15fr_0.9fr_1fr_1.05fr_1.3fr] lg:gap-8">
+        <div className="relative overflow-hidden rounded-t-[24px] sm:rounded-t-[30px] border border-[#eee2f6] bg-white/85 px-4 py-7 shadow-[0_12px_50px_rgba(82,43,125,0.07)] sm:px-8 sm:py-10 lg:px-10">
+          <div className="relative z-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.15fr_0.9fr_1fr_1.05fr_1.3fr] xl:gap-8">
 
             {/* Brand */}
-            <div className="lg:border-r lg:border-[#eee4f5] lg:pr-7">
+            <div className="xl:border-r xl:border-[#eee4f5] xl:pr-7">
               <Link href="/" className="inline-flex items-center gap-2">
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#9b35e8] to-[#5d37cf] text-xl font-black text-white shadow-lg shadow-purple-200">
+                <span className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#9b35e8] to-[#5d37cf] text-xl font-black text-white shadow-lg shadow-purple-200">
                   E
                 </span>
-                <span className="text-3xl font-black tracking-tight text-[#28144c]">
+                <span className="text-2xl sm:text-3xl font-black tracking-tight text-[#28144c]">
                   Evigo
                 </span>
               </Link>
@@ -241,7 +241,7 @@ export function Footer() {
             </div>
 
             {/* Contact card */}
-            <div className="rounded-[24px] border border-[#eadcf7] bg-gradient-to-br from-[#fbf6ff] via-white to-[#fff1e8] p-5 shadow-[0_10px_30px_rgba(111,54,157,0.08)] sm:col-span-2 lg:col-span-1">
+            <div className="rounded-[24px] border border-[#eadcf7] bg-gradient-to-br from-[#fbf6ff] via-white to-[#fff1e8] p-4 sm:p-5 shadow-[0_10px_30px_rgba(111,54,157,0.08)] sm:col-span-2 lg:col-span-2 xl:col-span-1">
               <h3 className="mb-5 text-xl font-black text-[#28144c]">
                 Get in Touch
               </h3>

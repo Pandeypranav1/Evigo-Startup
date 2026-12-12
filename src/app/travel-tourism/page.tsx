@@ -91,7 +91,7 @@ export default function TravelTourismPage() {
                             Evigo Travel & Tourism
                         </span>
 
-                        <h1 className="mt-6 max-w-xl text-4xl font-black leading-[1.08] tracking-tight text-[#17213d] sm:text-5xl lg:text-[3.8rem]">
+                        <h1 className="mt-5 max-w-xl text-3xl font-black leading-[1.1] tracking-tight text-[#17213d] sm:mt-6 sm:text-5xl lg:text-[3.8rem]">
                             Explore the
                             <span className="block bg-gradient-to-r from-violet-700 via-purple-600 to-orange-500 bg-clip-text text-transparent">
                                 Heritage of Bihar
@@ -137,13 +137,13 @@ export default function TravelTourismPage() {
                     </div>
 
                     {/* Fixed four-image destination collage */}
-                    <div className="relative mx-auto w-full max-w-[650px]">
+                    <div className="relative mx-auto w-full max-w-[650px] pb-7 sm:pb-5">
                         <div className="absolute -inset-5 rounded-[40px] bg-gradient-to-br from-violet-300/40 to-orange-200/40 blur-2xl" />
-                        <div className="relative grid grid-cols-[1.15fr_0.85fr] gap-3 sm:gap-4">
+                        <div className="relative grid grid-cols-[1.15fr_0.85fr] gap-2.5 sm:gap-4">
                             {heroDestinations[0] && (
                                 <Link
                                     href={`/services/tourism?district=${encodeURIComponent(heroDestinations[0].district)}`}
-                                    className="group relative min-h-[330px] overflow-hidden rounded-[28px] border-4 border-white shadow-xl sm:min-h-[420px]"
+                                    className="group relative min-h-[260px] overflow-hidden rounded-[22px] sm:rounded-[28px] border-4 border-white shadow-xl sm:min-h-[420px]"
                                 >
                                     <TourismImage
                                         src={heroDestinations[0].img}
@@ -235,7 +235,7 @@ export default function TravelTourismPage() {
                         </div>
 
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-[1fr_1fr_1fr_auto]">
-                            <div>
+                            <div className="min-w-0">
                                 <label
                                     htmlFor="tourism-destination"
                                     className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-500"
@@ -265,7 +265,7 @@ export default function TravelTourismPage() {
                                 </select>
                             </div>
 
-                            <div>
+                            <div className="min-w-0">
                                 <label
                                     htmlFor="tourism-trip-type"
                                     className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-500"
@@ -294,7 +294,7 @@ export default function TravelTourismPage() {
                                 </select>
                             </div>
 
-                            <div>
+                            <div className="min-w-0">
                                 <label
                                     htmlFor="tourism-travel-date"
                                     className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-500"

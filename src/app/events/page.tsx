@@ -40,7 +40,7 @@ export default function EventsPage() {
                             EVIGO EVENTS &amp; SERVICES
                         </span>
 
-                        <h1 className="mt-6 max-w-2xl text-4xl font-black leading-[1.08] tracking-tight text-[#151d37] sm:text-5xl lg:text-[3.65rem]">
+                        <h1 className="mt-5 max-w-2xl text-3xl font-black leading-[1.1] tracking-tight text-[#151d37] sm:mt-6 sm:text-5xl lg:text-[3.65rem]">
                             Plan Memorable
                             <span className="block bg-gradient-to-r from-violet-700 via-purple-600 to-fuchsia-600 bg-clip-text text-transparent">
                                 Events &amp; Experiences
@@ -91,7 +91,7 @@ export default function EventsPage() {
                     </div>
 
                     {/* Hero Image Collage */}
-                    <div className="relative mx-auto w-full max-w-[620px]">
+                    <div className="relative mx-auto w-full max-w-[620px] pb-7 sm:pb-5">
                         <div className="absolute -inset-5 rounded-[40px] bg-gradient-to-br from-violet-300/30 to-orange-200/30 blur-2xl" />
 
                         <div className="relative grid grid-cols-[1.25fr_0.75fr] gap-3 sm:gap-4">
@@ -179,7 +179,7 @@ export default function EventsPage() {
                         </p>
                     </div>
 
-                    <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+                    <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
                         {SERVICE_CATEGORIES.map((category, index) => (
                             <Link
                                 key={category}
@@ -262,7 +262,7 @@ export default function EventsPage() {
                         </div>
 
                         {/* Venue Content */}
-                        <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
+                        <div className="flex flex-col justify-center p-5 sm:p-10 lg:p-12">
                             <span className="inline-flex w-fit items-center gap-2 rounded-full bg-violet-100 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-violet-800">
                                 ✦ Hotels &amp; Venues
                             </span>

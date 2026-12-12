@@ -715,7 +715,7 @@ export default function FaabCabPartnerPage() {
       </div>
 
       {/* Hero Header Section */}
-      <section className="relative pt-24 pb-14 overflow-hidden border-b border-white/10 z-10">
+      <section className="relative pt-10 pb-12 sm:pt-16 sm:pb-14 overflow-hidden border-b border-white/10 z-10">
         <Container>
           <div className="max-w-4xl mx-auto text-center">
             {/* Nav Back Link */}
@@ -1004,7 +1004,7 @@ export default function FaabCabPartnerPage() {
                       return (
                         <li
                           key={label}
-                          className={`flex min-h-12 items-center justify-center gap-2 px-2 text-center font-bold ${active
+                          className={`flex min-h-12 flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-1.5 py-2 sm:px-2 text-center text-[11px] sm:text-sm font-bold leading-tight ${active
                               ? "bg-emerald-400/10 text-emerald-200"
                               : complete
                                 ? "text-emerald-300"

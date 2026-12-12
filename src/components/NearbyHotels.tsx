@@ -239,7 +239,7 @@ export function NearbyHotels() {
       </div>
 
       <div className="flex flex-col items-center text-center gap-4 py-2">
-        <form onSubmit={handleManualSearch} className="flex gap-2 w-full max-w-md">
+        <form onSubmit={handleManualSearch} className="flex flex-col min-[400px]:flex-row gap-2 w-full max-w-md">
           <input
             type="text"
             value={manualQuery}
