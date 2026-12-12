@@ -40,7 +40,7 @@ export default function ComboPacksPage() {
   const heritageImage = TOURISM_IMAGE_ASSETS["mahabodhi-temple"];
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#faf8ff] text-[#17233d]">
+    <main className="min-h-screen overflow-x-clip bg-[#faf8ff] text-[#17233d]">
       {/* Coming Soon Hero */}
       <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#f0eaff] via-[#fffaff] to-[#fff0e8]">
         {/* Background decorations */}
@@ -48,9 +48,9 @@ export default function ComboPacksPage() {
         <div className="pointer-events-none absolute -right-32 top-20 h-96 w-96 rounded-full bg-orange-200/40 blur-[100px]" />
 
         <Container>
-          <div className="relative grid min-h-[680px] items-center gap-12 py-16 lg:grid-cols-2 lg:gap-10 lg:py-20">
+          <div className="relative grid items-center gap-10 py-10 sm:py-16 lg:min-h-[680px] lg:grid-cols-2 lg:gap-10 lg:py-20">
             {/* Left content */}
-            <div className="relative z-10">
+            <div className="relative z-10 min-w-0">
               <div className="inline-flex items-center gap-2 rounded-full border border-violet-200/80 bg-white/80 px-4 py-2 shadow-sm backdrop-blur">
                 <span className="text-lg text-violet-700">▱</span>
                 <span className="text-xs font-extrabold uppercase tracking-wider text-violet-900">
@@ -58,25 +58,25 @@ export default function ComboPacksPage() {
                 </span>
               </div>
 
-              <h1 className="mt-7 max-w-2xl text-5xl font-black leading-[1.08] tracking-tight text-[#17233d] sm:text-6xl lg:text-[68px]">
+              <h1 className="mt-6 max-w-2xl text-3xl font-black leading-[1.08] tracking-tight text-[#17233d] sm:mt-7 sm:text-5xl lg:text-[68px]">
                 Combo Packages
                 <span className="mt-1 block bg-gradient-to-r from-violet-700 via-purple-600 to-pink-600 bg-clip-text text-transparent">
                   Coming Soon
                 </span>
               </h1>
 
-              <p className="mt-7 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
+              <p className="mt-5 max-w-xl text-sm leading-7 text-slate-600 sm:mt-7 sm:text-lg sm:leading-8">
                 We&apos;re bringing together travel, stays, events and
                 unforgettable local experiences into thoughtfully curated
                 packages across Bihar.
               </p>
 
               {/* Package categories */}
-              <div className="mt-8 grid max-w-[590px] grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="mt-8 grid max-w-[590px] grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-4">
                 {packageTypes.map((item) => (
                   <div
                     key={item.title}
-                    className={`rounded-2xl border border-white/90 bg-gradient-to-br ${item.color} p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md`}
+                    className={`rounded-2xl border border-white/90 bg-gradient-to-br ${item.color} p-3.5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md sm:p-4`}
                   >
                     <div
                       className={`text-3xl font-bold ${item.iconColor}`}
@@ -165,7 +165,7 @@ export default function ComboPacksPage() {
                 </div>
 
                 {/* Floating launch card */}
-                <div className="absolute -bottom-6 -right-3 rounded-2xl border border-white/80 bg-white/95 px-5 py-4 shadow-xl backdrop-blur-md sm:-right-7">
+                <div className="absolute -bottom-4 right-2 rounded-2xl border border-white/80 bg-white/95 px-3.5 py-2.5 shadow-xl backdrop-blur-md sm:-bottom-6 sm:-right-7 sm:px-5 sm:py-4">
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-full bg-violet-100 text-xl text-violet-700">
                       ✦

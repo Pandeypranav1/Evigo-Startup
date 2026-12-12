@@ -167,75 +167,76 @@ export default function LoginPage() {
   const isOtpComplete = otp.join("").length === 6;
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-purple-50 to-indigo-50 p-6">
-      {/* Main Container - Precise dimensions */}
-      <div className="w-full max-w-[1600px] h-[calc(100dvh-48px)] min-h-[680px]">
-        <div className="w-full h-full bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col lg:flex-row">
+    <div className="flex items-center justify-center min-h-dvh bg-gradient-to-br from-purple-50 to-indigo-50 p-3 sm:p-5 lg:p-6">
+      {/* Main Container - Responsive height on mobile/tablet, split-screen on desktop */}
+      <div className="w-full max-w-[1600px] lg:min-h-[680px] lg:h-[min(860px,calc(100dvh-48px))]">
+        <div className="w-full lg:h-full bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col lg:flex-row">
           
           {/* Left Panel - 42% width on desktop */}
-          <div className="relative w-full lg:w-[42%] min-h-[250px] lg:min-h-full">
+          <div className="relative w-full lg:w-[42%] lg:min-h-full overflow-hidden">
             <Image
               src="/images/districts/02_Patna.jpg"
               alt="Bihar Tourism - Patna Golghar"
               fill
+              sizes="(max-width: 1024px) 100vw, 42vw"
               className="object-cover"
               priority
             />
-            <div className="absolute inset-0 bg-gradient-to-br from-purple-900/60 via-purple-800/50 to-indigo-900/60" />
+            <div className="absolute inset-0 bg-gradient-to-br from-purple-900/65 via-purple-800/55 to-indigo-900/65" />
             
-            <div className="relative z-10 flex flex-col justify-between h-full p-6 lg:p-10">
+            <div className="relative z-10 flex flex-col justify-between h-full p-5 sm:p-7 lg:p-10">
               {/* Logo and Subtitle */}
               <div>
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center text-white text-3xl font-bold shadow-lg">
+                <div className="flex items-center gap-3 mb-2 sm:mb-4">
+                  <div className="w-11 h-11 sm:w-14 sm:h-14 shrink-0 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center text-white text-2xl sm:text-3xl font-bold shadow-lg">
                     ✦
                   </div>
-                  <div>
-                    <h1 className="text-4xl lg:text-5xl font-black text-white tracking-tight">
+                  <div className="min-w-0">
+                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
                       Evigo
                     </h1>
-                    <p className="text-purple-100 text-sm lg:text-base font-medium">
+                    <p className="text-purple-100 text-xs sm:text-sm lg:text-base font-medium">
                       Travel • Events • Stays • Local Services
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* Category Cards - Vertical layout */}
-              <div className="flex flex-col gap-3 my-4 lg:my-6">
-                <div className="bg-white/15 backdrop-blur-md rounded-xl p-4 border border-white/30 flex items-center justify-between hover:bg-white/20 transition-colors">
-                  <div className="flex items-center gap-3">
-                    <span className="text-2xl">✈️</span>
-                    <p className="text-white font-semibold text-sm lg:text-base">Travel & Tourism</p>
+              {/* Category Cards - Compact 2x2 grid on mobile, vertical stack on desktop */}
+              <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:flex lg:flex-col my-4 lg:my-6">
+                <div className="bg-white/15 backdrop-blur-md rounded-xl p-2.5 sm:p-3.5 lg:p-4 border border-white/30 flex items-center justify-between gap-2 hover:bg-white/20 transition-colors">
+                  <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                    <span className="text-lg sm:text-2xl shrink-0">✈️</span>
+                    <p className="text-white font-semibold text-xs sm:text-sm lg:text-base truncate">Travel &amp; Tourism</p>
                   </div>
-                  <svg className="w-5 h-5 text-white/70" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="hidden lg:block w-5 h-5 shrink-0 text-white/70" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
                 </div>
-                <div className="bg-white/15 backdrop-blur-md rounded-xl p-4 border border-white/30 flex items-center justify-between hover:bg-white/20 transition-colors">
-                  <div className="flex items-center gap-3">
-                    <span className="text-2xl">🎉</span>
-                    <p className="text-white font-semibold text-sm lg:text-base">Events & Bookings</p>
+                <div className="bg-white/15 backdrop-blur-md rounded-xl p-2.5 sm:p-3.5 lg:p-4 border border-white/30 flex items-center justify-between gap-2 hover:bg-white/20 transition-colors">
+                  <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                    <span className="text-lg sm:text-2xl shrink-0">🎉</span>
+                    <p className="text-white font-semibold text-xs sm:text-sm lg:text-base truncate">Events &amp; Bookings</p>
                   </div>
-                  <svg className="w-5 h-5 text-white/70" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="hidden lg:block w-5 h-5 shrink-0 text-white/70" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
                 </div>
-                <div className="bg-white/15 backdrop-blur-md rounded-xl p-4 border border-white/30 flex items-center justify-between hover:bg-white/20 transition-colors">
-                  <div className="flex items-center gap-3">
-                    <span className="text-2xl">🏨</span>
-                    <p className="text-white font-semibold text-sm lg:text-base">Hotels & Venues</p>
+                <div className="bg-white/15 backdrop-blur-md rounded-xl p-2.5 sm:p-3.5 lg:p-4 border border-white/30 flex items-center justify-between gap-2 hover:bg-white/20 transition-colors">
+                  <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                    <span className="text-lg sm:text-2xl shrink-0">🏨</span>
+                    <p className="text-white font-semibold text-xs sm:text-sm lg:text-base truncate">Hotels &amp; Venues</p>
                   </div>
-                  <svg className="w-5 h-5 text-white/70" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="hidden lg:block w-5 h-5 shrink-0 text-white/70" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
                 </div>
-                <div className="bg-white/15 backdrop-blur-md rounded-xl p-4 border border-white/30 flex items-center justify-between hover:bg-white/20 transition-colors">
-                  <div className="flex items-center gap-3">
-                    <span className="text-2xl">🚕</span>
-                    <p className="text-white font-semibold text-sm lg:text-base">FaabCab Transport</p>
+                <div className="bg-white/15 backdrop-blur-md rounded-xl p-2.5 sm:p-3.5 lg:p-4 border border-white/30 flex items-center justify-between gap-2 hover:bg-white/20 transition-colors">
+                  <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                    <span className="text-lg sm:text-2xl shrink-0">🚕</span>
+                    <p className="text-white font-semibold text-xs sm:text-sm lg:text-base truncate">FaabCab Transport</p>
                   </div>
-                  <svg className="w-5 h-5 text-white/70" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="hidden lg:block w-5 h-5 shrink-0 text-white/70" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
                 </div>
@@ -243,10 +244,10 @@ export default function LoginPage() {
 
               {/* Main Headline */}
               <div>
-                <h2 className="text-2xl lg:text-3xl font-black text-white mb-2 lg:mb-3 leading-tight">
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-white mb-1.5 sm:mb-2 lg:mb-3 leading-tight">
                   Discover Bihar with Evigo
                 </h2>
-                <p className="text-purple-100 text-sm lg:text-base leading-relaxed">
+                <p className="text-purple-100 text-xs sm:text-sm lg:text-base leading-relaxed">
                   Book travel, events, stays, and local services across Bihar – all in one place.
                 </p>
               </div>
@@ -254,12 +255,12 @@ export default function LoginPage() {
           </div>
 
           {/* Right Panel - 58% width on desktop */}
-          <div className="w-full lg:w-[58%] bg-white flex items-center justify-center p-6 lg:p-12">
+          <div className="w-full lg:w-[58%] bg-white flex items-center justify-center p-5 sm:p-8 lg:p-12 lg:overflow-y-auto">
             <div className="w-full max-w-[680px]">
               {/* Back Button */}
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 font-medium text-sm mb-8 transition-colors"
+                className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 font-medium text-sm mb-5 sm:mb-8 transition-colors"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -268,53 +269,55 @@ export default function LoginPage() {
               </Link>
 
               {/* Heading */}
-              <div className="mb-10">
-                <h1 className="text-[38px] lg:text-[42px] font-black text-gray-900 mb-3 leading-tight">
+              <div className="mb-6 sm:mb-10">
+                <h1 className="text-2xl sm:text-[34px] lg:text-[42px] font-black text-gray-900 mb-2 sm:mb-3 leading-tight">
                   Login or Signup
                 </h1>
-                <p className="text-[16px] lg:text-[18px] text-gray-600">
+                <p className="text-sm sm:text-[16px] lg:text-[18px] text-gray-600">
                   Access bookings, explore destinations, and manage your services on Evigo.
                 </p>
               </div>
 
               {/* Client/Provider Selection */}
-              <div className="mb-8">
-                <div className="flex rounded-xl bg-gray-100 p-1">
+              <div className="mb-6 sm:mb-8">
+                <div className="flex rounded-xl bg-gray-100 p-1 gap-1">
                   <button
+                    type="button"
                     onClick={() => router.push("/login/client")}
-                    className={`flex-1 py-3 px-4 rounded-lg font-semibold text-sm transition-all ${
+                    className={`flex-1 py-2.5 sm:py-3 px-2 sm:px-4 rounded-lg font-semibold text-xs sm:text-sm transition-all ${
                       !isProvider
                         ? "bg-white text-purple-600 shadow-sm"
                         : "text-gray-600 hover:text-gray-900"
                     }`}
                   >
-                    I'm a Client
+                    I&apos;m a Client
                   </button>
                   <button
+                    type="button"
                     onClick={() => router.push("/login/provider")}
-                    className={`flex-1 py-3 px-4 rounded-lg font-semibold text-sm transition-all ${
+                    className={`flex-1 py-2.5 sm:py-3 px-2 sm:px-4 rounded-lg font-semibold text-xs sm:text-sm transition-all ${
                       isProvider
                         ? "bg-white text-purple-600 shadow-sm"
                         : "text-gray-600 hover:text-gray-900"
                     }`}
                   >
-                    I'm a Service Provider
+                    I&apos;m a Service Provider
                   </button>
                 </div>
               </div>
 
               {/* Form */}
               {step === "email" ? (
-                <div className="space-y-6">
+                <div className="space-y-5 sm:space-y-6">
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-sm font-bold text-gray-700 mb-3"
+                      className="block text-sm font-bold text-gray-700 mb-2.5 sm:mb-3"
                     >
                       Email Address
                     </label>
                     <div className="relative">
-                      <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                      <div className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 text-gray-400">
                         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                         </svg>
@@ -326,22 +329,23 @@ export default function LoginPage() {
                         onChange={(e) => setEmail(e.target.value)}
                         onKeyDown={(e) => e.key === "Enter" && !submitting && handleSendOtp()}
                         placeholder="name@example.com"
-                        className="w-full pl-12 pr-4 py-4 rounded-lg border border-gray-300 text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all h-[64px]"
+                        className="w-full pl-11 sm:pl-12 pr-4 py-3.5 rounded-lg border border-gray-300 text-sm sm:text-base text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all h-[52px] sm:h-[60px]"
                       />
                     </div>
                   </div>
 
                   {error && (
-                    <div className="flex items-center gap-2 bg-red-50 border border-red-200 rounded-lg p-4">
-                      <span className="text-red-500">⚠️</span>
-                      <span className="text-red-700 text-sm font-medium">{error}</span>
+                    <div className="flex items-start gap-2 bg-red-50 border border-red-200 rounded-lg p-3.5 sm:p-4">
+                      <span className="text-red-500 shrink-0">⚠️</span>
+                      <span className="text-red-700 text-xs sm:text-sm font-medium break-words">{error}</span>
                     </div>
                   )}
 
                   <button
+                    type="button"
                     onClick={handleSendOtp}
                     disabled={submitting}
-                    className="w-full py-4 px-6 rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold text-base transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 h-[58px]"
+                    className="w-full py-3.5 px-6 rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold text-sm sm:text-base transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 h-[52px] sm:h-[58px]"
                   >
                     {submitting ? (
                       <>
@@ -357,24 +361,24 @@ export default function LoginPage() {
                   </button>
                 </div>
               ) : (
-                <div className="space-y-6">
-                  <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 text-center">
-                    <p className="text-sm text-gray-600 mb-1">OTP sent to:</p>
-                    <p className="text-base font-bold text-purple-600">{email}</p>
+                <div className="space-y-5 sm:space-y-6">
+                  <div className="bg-gray-50 border border-gray-200 rounded-lg p-3.5 sm:p-4 text-center">
+                    <p className="text-xs sm:text-sm text-gray-600 mb-1">OTP sent to:</p>
+                    <p className="text-sm sm:text-base font-bold text-purple-600 break-all">{email}</p>
                   </div>
 
                   {notice && (
-                    <div className="flex items-center gap-2 bg-green-50 border border-green-200 rounded-lg p-4">
-                      <span className="text-green-500">✅</span>
-                      <span className="text-green-700 text-sm font-medium">{notice}</span>
+                    <div className="flex items-start gap-2 bg-green-50 border border-green-200 rounded-lg p-3.5 sm:p-4">
+                      <span className="text-green-500 shrink-0">✅</span>
+                      <span className="text-green-700 text-xs sm:text-sm font-medium break-words">{notice}</span>
                     </div>
                   )}
 
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-4 text-center">
+                    <label className="block text-xs sm:text-sm font-bold text-gray-700 mb-3 sm:mb-4 text-center">
                       ENTER 6-DIGIT OTP
                     </label>
-                    <div className="flex justify-center gap-2">
+                    <div className="grid grid-cols-6 gap-1.5 sm:gap-2.5 w-full max-w-[340px] mx-auto">
                       {otp.map((digit, index) => (
                         <input
                           key={index}
@@ -387,23 +391,24 @@ export default function LoginPage() {
                           onChange={(e) => handleOtpChange(index, e.target.value)}
                           onPaste={handlePaste}
                           onKeyDown={(e) => handleOtpKeyDown(index, e)}
-                          className="w-12 h-14 text-center text-xl font-bold rounded-lg border-2 border-gray-300 text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                          className="w-full h-12 sm:h-14 text-center text-lg sm:text-xl font-bold rounded-lg border-2 border-gray-300 text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
                         />
                       ))}
                     </div>
                   </div>
 
                   {error && (
-                    <div className="flex items-center gap-2 bg-red-50 border border-red-200 rounded-lg p-4">
-                      <span className="text-red-500">⚠️</span>
-                      <span className="text-red-700 text-sm font-medium">{error}</span>
+                    <div className="flex items-start gap-2 bg-red-50 border border-red-200 rounded-lg p-3.5 sm:p-4">
+                      <span className="text-red-500 shrink-0">⚠️</span>
+                      <span className="text-red-700 text-xs sm:text-sm font-medium break-words">{error}</span>
                     </div>
                   )}
 
                   <button
+                    type="button"
                     onClick={() => handleVerifyOtp()}
                     disabled={submitting || !isOtpComplete}
-                    className="w-full py-4 px-6 rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold text-base transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 h-[58px]"
+                    className="w-full py-3.5 px-6 rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold text-sm sm:text-base transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 h-[52px] sm:h-[58px]"
                   >
                     {submitting ? (
                       <>
@@ -418,7 +423,7 @@ export default function LoginPage() {
                     )}
                   </button>
                   
-                  <div className="flex justify-between items-center pt-2">
+                  <div className="flex flex-wrap justify-between items-center gap-2 pt-2">
                     <button
                       type="button"
                       onClick={() => {
@@ -426,7 +431,7 @@ export default function LoginPage() {
                         handleSendOtp();
                       }}
                       disabled={resendTimer > 0 || submitting}
-                      className="text-sm font-semibold text-purple-600 hover:text-purple-700 disabled:text-gray-400 disabled:cursor-not-allowed transition-colors"
+                      className="text-xs sm:text-sm font-semibold text-purple-600 hover:text-purple-700 disabled:text-gray-400 disabled:cursor-not-allowed transition-colors"
                     >
                       {resendTimer > 0 ? `Resend OTP in ${resendTimer}s` : "Resend OTP"}
                     </button>
@@ -440,13 +445,13 @@ export default function LoginPage() {
                         setError(null);
                         setResendTimer(0);
                       }}
-                      className="text-sm font-semibold text-gray-600 hover:text-gray-900 transition-colors"
+                      className="text-xs sm:text-sm font-semibold text-gray-600 hover:text-gray-900 transition-colors"
                     >
                       Change Email
                     </button>
                   </div>
 
-                  <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 text-center">
+                  <div className="bg-gray-50 border border-gray-200 rounded-lg p-3.5 sm:p-4 text-center">
                     <p className="text-xs text-gray-600">
                       💡 If no email arrives, check your <strong>Spam</strong> or <strong>Promotions</strong> folder.
                     </p>
@@ -455,7 +460,7 @@ export default function LoginPage() {
               )}
 
               {/* Terms and Privacy */}
-              <div className="mt-10 text-center">
+              <div className="mt-8 sm:mt-10 text-center">
                 <p className="text-xs text-gray-500">
                   By continuing, you agree to our{" "}
                   <Link href="/terms-and-conditions" className="text-purple-600 hover:text-purple-700 font-medium">

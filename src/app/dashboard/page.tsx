@@ -388,13 +388,13 @@ export default function ClientDashboard() {
     <main className="flex-1 py-10 bg-zinc-50 min-h-[90vh]">
       <Container>
         <div className="space-y-6">
-          <header id="profile" className="relative overflow-hidden rounded-[28px] border border-zinc-200 bg-white p-6 shadow-sm sm:p-8">
+          <header id="profile" className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] border border-zinc-200 bg-white p-4 shadow-sm sm:p-8">
             <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-cyan-500/10 blur-3xl" />
             <div className="absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-violet-500/10 blur-3xl" />
 
             <div className="relative z-10 flex flex-col gap-6">
               <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
-                <div className="flex items-center gap-4 sm:gap-5">
+                <div className="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-5">
                   <div className="relative shrink-0">
                     <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-gradient-to-br from-violet-500 to-cyan-500 shadow-lg shadow-cyan-500/20 sm:h-24 sm:w-24">
                       {profile?.avatar_url ? (
@@ -488,10 +488,10 @@ export default function ClientDashboard() {
           )}
 
           {/* Navigation Filter Tabs */}
-          <div id="bookings" className="flex items-center gap-2 overflow-x-auto pb-1">
+          <div id="bookings" className="flex items-center gap-2 overflow-x-auto pb-2">
             <button
               onClick={() => setActiveTab("all")}
-              className={`rounded-2xl px-4 py-2 text-xs font-bold transition-all border ${
+              className={`shrink-0 whitespace-nowrap rounded-2xl px-4 py-2 text-xs font-bold transition-all border ${
                 activeTab === "all"
                   ? "bg-zinc-900 text-white border-zinc-900 shadow-sm"
                   : "bg-white text-zinc-600 border-zinc-200 hover:bg-zinc-50"
@@ -501,7 +501,7 @@ export default function ClientDashboard() {
             </button>
             <button
               onClick={() => setActiveTab("combos")}
-              className={`rounded-2xl px-4 py-2 text-xs font-bold transition-all border flex items-center gap-1.5 ${
+              className={`shrink-0 whitespace-nowrap rounded-2xl px-4 py-2 text-xs font-bold transition-all border flex items-center gap-1.5 ${
                 activeTab === "combos"
                   ? "bg-gradient-to-r from-cyan-500 to-violet-600 text-white border-transparent shadow-md"
                   : "bg-white text-zinc-600 border-zinc-200 hover:bg-zinc-50"
@@ -512,7 +512,7 @@ export default function ClientDashboard() {
             </button>
             <button
               onClick={() => setActiveTab("services")}
-              className={`rounded-2xl px-4 py-2 text-xs font-bold transition-all border ${
+              className={`shrink-0 whitespace-nowrap rounded-2xl px-4 py-2 text-xs font-bold transition-all border ${
                 activeTab === "services"
                   ? "bg-zinc-900 text-white border-zinc-900 shadow-sm"
                   : "bg-white text-zinc-600 border-zinc-200 hover:bg-zinc-50"
@@ -522,7 +522,7 @@ export default function ClientDashboard() {
             </button>
             <button
               onClick={() => setActiveTab("payments")}
-              className={`rounded-2xl px-4 py-2 text-xs font-bold transition-all border flex items-center gap-1.5 ${
+              className={`shrink-0 whitespace-nowrap rounded-2xl px-4 py-2 text-xs font-bold transition-all border flex items-center gap-1.5 ${
                 activeTab === "payments"
                   ? "bg-gradient-to-r from-emerald-500 to-cyan-600 text-white border-transparent shadow-md"
                   : "bg-white text-zinc-600 border-zinc-200 hover:bg-zinc-50"
@@ -668,7 +668,7 @@ export default function ClientDashboard() {
                             </div>
                           </div>
 
-                          <div className="flex min-w-[140px] flex-col gap-2 lg:items-end justify-between self-stretch">
+                          <div className="flex w-full lg:w-auto lg:min-w-[140px] flex-col gap-2 lg:items-end justify-between self-stretch">
                             {/* Payment Status Display */}
                             <div className="flex flex-col gap-1 lg:items-end">
                               <span className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wide">Payment</span>
@@ -850,7 +850,7 @@ export default function ClientDashboard() {
                           </div>
                         </div>
 
-                        <div className="flex min-w-[180px] flex-col gap-2 lg:items-end">
+                        <div className="flex w-full lg:w-auto lg:min-w-[180px] flex-col gap-2 lg:items-end">
                           <div className="text-[10px] font-black uppercase tracking-[0.18em] text-zinc-400">Status</div>
                           <span className={`inline-flex rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] ${statusStyles[status] || "bg-zinc-100 text-zinc-700 border border-zinc-200"}`}>
                             {status === "cancelled" ? "Cancelled" : status === "completed" ? "Completed" : status === "rejected" ? "Rejected" : status === "confirmed" ? "Confirmed" : status === "pending" ? "Pending" : "Pending"}
@@ -988,7 +988,7 @@ export default function ClientDashboard() {
                             )}
                           </div>
 
-                          <div className="flex min-w-[140px] flex-col gap-2 lg:items-end">
+                          <div className="flex w-full lg:w-auto lg:min-w-[140px] flex-col gap-2 lg:items-end">
                             <Link href={`/payment/${status === 'success' ? 'success' : 'failed'}?payment_id=${payment.id}`} className="w-full lg:w-auto">
                               <Button variant="secondary" className="w-full text-xs font-bold">
                                 View Details
@@ -1027,7 +1027,7 @@ export default function ClientDashboard() {
 
       {cancelTarget && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-[24px] border border-red-200 bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain rounded-[24px] border border-red-200 bg-white p-5 sm:p-6 shadow-2xl">
             <div className="mb-4 text-3xl">⚠️</div>
             <h3 className="text-xl font-black text-zinc-900">Cancel this booking?</h3>
             <p className="mt-2 text-sm font-medium text-zinc-600">
@@ -1063,7 +1063,7 @@ export default function ClientDashboard() {
 
       {cancelComboTarget && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-[24px] border border-red-200 bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain rounded-[24px] border border-red-200 bg-white p-5 sm:p-6 shadow-2xl">
             <div className="mb-4 text-3xl">⚠️</div>
             <h3 className="text-xl font-black text-zinc-900">Cancel this Combo Package?</h3>
             <p className="mt-2 text-sm font-medium text-zinc-600">

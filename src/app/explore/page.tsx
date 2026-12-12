@@ -175,7 +175,7 @@ function BookingModal({
       style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(6px)" }}
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 w-full max-w-[460px]" style={{ boxShadow: "0 32px 80px rgba(0,0,0,0.25)" }}>
+      <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 w-full max-w-[460px] max-h-[90dvh] overflow-y-auto overscroll-contain" style={{ boxShadow: "0 32px 80px rgba(0,0,0,0.25)" }}>
         {done ? (
           <div className="text-center py-2">
             <div className="text-5xl">✅</div>
@@ -487,53 +487,53 @@ export default function ExplorePage() {
 
       <Container>
         {/* ── Filter bar ── */}
-        <div className="my-6 sm:my-7 bg-white rounded-2xl border border-zinc-200 p-4 sm:p-5 flex flex-wrap gap-3 sm:gap-4 items-end" style={{ boxShadow: "0 2px 16px rgba(0,0,0,0.05)" }}>
+        <div className="my-6 sm:my-7 bg-white rounded-2xl border border-zinc-200 p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 sm:gap-4 items-end" style={{ boxShadow: "0 2px 16px rgba(0,0,0,0.05)" }}>
           {/* Service type */}
-          <div className="flex flex-col gap-1 flex-1 min-w-[130px]">
+          <div className="flex flex-col gap-1 min-w-0">
             <label className="text-[11px] font-bold text-zinc-500 uppercase tracking-wide">Service Type</label>
             <select value={category} onChange={e => setCategory(e.target.value as ServiceCategory | "All")}
-              className="px-3 py-2 rounded-xl border border-zinc-200 text-[13px] font-semibold text-zinc-900 outline-none bg-zinc-50 cursor-pointer">
+              className="w-full px-3 py-2 rounded-xl border border-zinc-200 text-[13px] font-semibold text-zinc-900 outline-none bg-zinc-50 cursor-pointer">
               <option value="All">All Services</option>
               {SERVICE_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
 
           {/* Location */}
-          <div className="flex flex-col gap-1 flex-1 min-w-[130px]">
+          <div className="flex flex-col gap-1 min-w-0">
             <label className="text-[11px] font-bold text-zinc-500 uppercase tracking-wide">Location</label>
             <input
               value={locationFilter}
               onChange={e => setLocationFilter(e.target.value)}
               placeholder="City, district or area, e.g. Jamui"
-              className="px-3 py-2 rounded-xl border border-zinc-200 text-[13px] font-semibold text-zinc-900 outline-none bg-zinc-50"
+              className="w-full px-3 py-2 rounded-xl border border-zinc-200 text-[13px] font-semibold text-zinc-900 outline-none bg-zinc-50"
             />
           </div>
 
           {/* Keyword search */}
-          <div className="flex flex-col gap-1 flex-1 min-w-[140px]">
+          <div className="flex flex-col gap-1 min-w-0">
             <label className="text-[11px] font-bold text-zinc-500 uppercase tracking-wide">Search</label>
             <input
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Name, service or keyword"
-              className="px-3 py-2 rounded-xl border border-zinc-200 text-[13px] font-semibold text-zinc-900 outline-none bg-zinc-50"
+              className="w-full px-3 py-2 rounded-xl border border-zinc-200 text-[13px] font-semibold text-zinc-900 outline-none bg-zinc-50"
             />
           </div>
 
           {/* Price */}
-          <div className="flex flex-col gap-1 flex-1 min-w-[140px]">
+          <div className="flex flex-col gap-1 min-w-0">
             <label className="text-[11px] font-bold text-zinc-500 uppercase tracking-wide">Price Range</label>
             <select value={priceBand} onChange={e => setPriceBand(Number(e.target.value))}
-              className="px-3 py-2 rounded-xl border border-zinc-200 text-[13px] font-semibold text-zinc-900 outline-none bg-zinc-50 cursor-pointer">
+              className="w-full px-3 py-2 rounded-xl border border-zinc-200 text-[13px] font-semibold text-zinc-900 outline-none bg-zinc-50 cursor-pointer">
               {PRICE_BANDS.map((b, i) => <option key={i} value={i}>{b.label}</option>)}
             </select>
           </div>
 
           {/* Sort */}
-          <div className="flex flex-col gap-1 flex-1 min-w-[130px]">
+          <div className="flex flex-col gap-1 min-w-0">
             <label className="text-[11px] font-bold text-zinc-500 uppercase tracking-wide">Sort By</label>
             <select value={sortBy} onChange={e => setSortBy(e.target.value as ProviderSort)}
-              className="px-3 py-2 rounded-xl border border-zinc-200 text-[13px] font-semibold text-zinc-900 outline-none bg-zinc-50 cursor-pointer">
+              className="w-full px-3 py-2 rounded-xl border border-zinc-200 text-[13px] font-semibold text-zinc-900 outline-none bg-zinc-50 cursor-pointer">
               <option value="name">Name (A–Z)</option>
               <option value="rating">Top Rated</option>
               <option value="price">Price: Low to High</option>
@@ -541,7 +541,7 @@ export default function ExplorePage() {
           </div>
 
           {/* Result count */}
-          <div className="text-[13px] font-bold text-zinc-500 whitespace-nowrap ml-auto">
+          <div className="text-[13px] font-bold text-zinc-500 whitespace-nowrap sm:text-right lg:pb-2">
             {totalResults} result{totalResults !== 1 ? "s" : ""}
           </div>
         </div>
@@ -577,7 +577,7 @@ export default function ExplorePage() {
 
             {/* ── Pagination ── */}
             {totalPages > 1 && (
-              <div className="mt-8 flex items-center justify-center gap-2">
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
                 <button
                   onClick={() => setPage((current) => Math.max(1, current - 1))}
                   disabled={safePage <= 1}

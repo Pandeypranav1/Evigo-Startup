@@ -83,7 +83,7 @@ function HotelBookingModal({
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div
-        className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 md:p-8 w-full max-w-[500px] relative max-h-[90vh] overflow-y-auto"
+        className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 w-full max-w-[500px] relative max-h-[90dvh] overflow-y-auto overscroll-contain"
         style={{ boxShadow: "0 40px 100px rgba(0,0,0,0.3)" }}
       >
         <button
@@ -134,7 +134,7 @@ function HotelBookingModal({
             </div>
 
             <div className="flex flex-col gap-3.5">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <label className="flex flex-col gap-1.5">
                   <span className="text-[11px] font-bold text-zinc-500 uppercase tracking-wide">
                     Date
@@ -272,16 +272,17 @@ function HotelDetailCard({ venue }: { venue: EventVenue }) {
         />
 
         {/* Rating badge */}
-        <div className="absolute top-4 right-4">
-          <span className="px-3 py-1.5 rounded-full text-[13px] font-black text-zinc-900 bg-amber-400/95">
-            ★ {venue.googleRating?.toFixed(1)} · {venue.reviewCount} reviews
+        <div className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4">
+          <span className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] sm:text-[13px] font-black text-zinc-900 bg-amber-400/95">
+            ★ {venue.googleRating?.toFixed(1)}
+            <span className="hidden min-[380px]:inline"> · {venue.reviewCount} reviews</span>
           </span>
         </div>
 
         {/* Verified badge */}
-        <div className="absolute top-4 left-4">
+        <div className="absolute top-2.5 left-2.5 sm:top-4 sm:left-4">
           <span
-            className="px-3 py-1 rounded-full text-[11px] font-black text-white"
+            className="px-2.5 py-1 sm:px-3 rounded-full text-[10px] sm:text-[11px] font-black text-white"
             style={{
               background: "rgba(6,182,212,0.9)",
               backdropFilter: "blur(6px)",
@@ -298,7 +299,7 @@ function HotelDetailCard({ venue }: { venue: EventVenue }) {
               (imgIdx - 1 + venue.images.length) % venue.images.length
             )
           }
-          className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 text-white text-xl flex items-center justify-center cursor-pointer border-none hover:bg-black/70 transition backdrop-blur-sm"
+          className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/50 text-white text-lg sm:text-xl flex items-center justify-center cursor-pointer border-none hover:bg-black/70 transition backdrop-blur-sm"
         >
           ‹
         </button>
@@ -307,7 +308,7 @@ function HotelDetailCard({ venue }: { venue: EventVenue }) {
           onClick={() =>
             setImgIdx((imgIdx + 1) % venue.images.length)
           }
-          className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 text-white text-xl flex items-center justify-center cursor-pointer border-none hover:bg-black/70 transition backdrop-blur-sm"
+          className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/50 text-white text-lg sm:text-xl flex items-center justify-center cursor-pointer border-none hover:bg-black/70 transition backdrop-blur-sm"
         >
           ›
         </button>
@@ -366,9 +367,9 @@ function HotelDetailCard({ venue }: { venue: EventVenue }) {
       </div>
 
       {/* ── Info & Services ── */}
-      <div className="p-5 sm:p-7 grid sm:grid-cols-2 gap-6">
+      <div className="p-4 sm:p-7 grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Left: Info */}
-        <div>
+        <div className="min-w-0">
           <h2 className="text-xl sm:text-2xl font-black text-zinc-900">
             {venue.name}
           </h2>
@@ -428,7 +429,7 @@ function HotelDetailCard({ venue }: { venue: EventVenue }) {
         </div>
 
         {/* Right: Choose a Service */}
-        <div>
+        <div className="min-w-0">
           <div className="text-xs font-black text-zinc-500 uppercase tracking-widest mb-3">
             Choose a Service to Book
           </div>

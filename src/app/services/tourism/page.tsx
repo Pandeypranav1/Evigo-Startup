@@ -148,7 +148,7 @@ function PlaceDetailsModal({ place, onClose }: { place: TourismPlace; onClose: (
         role="dialog"
         aria-modal="true"
         aria-labelledby="tourism-place-title"
-        className="relative max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/15 bg-[#0f0a1e] text-white shadow-2xl"
+        className="relative max-h-[92dvh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-2xl border border-white/15 bg-[#0f0a1e] text-white shadow-2xl"
       >
         <button
           type="button"
@@ -158,7 +158,7 @@ function PlaceDetailsModal({ place, onClose }: { place: TourismPlace; onClose: (
         >
           ×
         </button>
-        <div className="relative aspect-[16/8] bg-zinc-900">
+        <div className="relative aspect-[16/10] sm:aspect-[16/8] bg-zinc-900">
           {place.image && place.imageAttribution ? (
             <TourismImage
               src={place.image}
@@ -173,13 +173,13 @@ function PlaceDetailsModal({ place, onClose }: { place: TourismPlace; onClose: (
             </div>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#0f0a1e] via-[#0f0a1e]/20 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+          <div className="absolute inset-x-0 bottom-0 p-4 sm:p-7">
             <p className="text-xs font-bold uppercase tracking-wider text-cyan-300">{place.district}, Bihar</p>
-            <h2 id="tourism-place-title" className="mt-1 max-w-2xl text-2xl font-black sm:text-3xl">{place.name}</h2>
+            <h2 id="tourism-place-title" className="mt-1 max-w-2xl text-xl font-black sm:text-3xl">{place.name}</h2>
           </div>
         </div>
 
-        <div className="space-y-6 p-5 sm:p-7">
+        <div className="space-y-6 p-4 sm:p-7">
           {place.imageAttribution && (
             <TourismPhotoCredit
               attribution={place.imageAttribution}
@@ -321,16 +321,16 @@ function PlaceCard({
       </div>
 
       {/* Card Content with balanced spacing */}
-      <div className="p-6 flex flex-col flex-1">
+      <div className="p-4 sm:p-5 flex flex-col flex-1">
         <div className="mb-2">
           <div className="flex items-center gap-1.5 text-cyan-400 text-xs font-bold tracking-wide uppercase mb-1">
-            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
             {place.district}, Bihar
           </div>
-          <h3 className="text-xl font-bold text-white group-hover:text-cyan-300 transition-colors">
+          <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-cyan-300 transition-colors">
             {place.name}
           </h3>
           {place.imageAttribution && (
@@ -346,11 +346,11 @@ function PlaceCard({
         </p>
 
         {/* Action Row: Map link */}
-        <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-3 mt-auto">
+        <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2.5 mt-auto">
           <button
             type="button"
             onClick={() => onOpenDetails(place)}
-            className="inline-flex min-h-10 items-center rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-3 text-xs font-bold text-cyan-100 hover:bg-cyan-400/20"
+            className="inline-flex min-h-10 items-center rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-3 py-1.5 text-xs font-bold text-cyan-100 hover:bg-cyan-400/20"
           >
             Place Details
           </button>
@@ -358,7 +358,7 @@ function PlaceCard({
             href={mapUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-white/80 hover:text-white hover:bg-white/10 transition-colors text-xs font-semibold"
+            className="inline-flex min-h-10 items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-white/80 hover:text-white hover:bg-white/10 transition-colors text-xs font-semibold"
             title="Search Google Maps by destination name; an exact pin is not verified"
           >
             <svg className="w-3.5 h-3.5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -462,7 +462,7 @@ function TourismResults() {
   return (
     <div className="min-h-screen bg-[#0f172a] text-white selection:bg-orange-500/30 relative">
       {/* District Hero Section - Premium Design with Video/Thumbnail Area */}
-      <section className="relative isolate min-h-[400px] overflow-hidden border-b border-white/10 sm:min-h-[450px] md:min-h-[500px]">
+      <section className="relative isolate min-h-[340px] overflow-hidden border-b border-white/10 sm:min-h-[420px] md:min-h-[480px]">
         {selectedDistrictInfo && (
           <TourismImage
             src={selectedDistrictInfo.heroImage}
@@ -478,12 +478,12 @@ function TourismResults() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#0b1424]/95 via-[#0b1424]/75 to-[#0b1424]/40" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-black/20" />
 
-        <Container className="relative z-10 flex min-h-[400px] flex-col justify-end pb-8 pt-20 sm:min-h-[450px] sm:pb-10 sm:pt-24 md:min-h-[500px] md:justify-center md:py-28">
+        <Container className="relative z-10 flex min-h-[340px] flex-col justify-end pb-8 pt-12 sm:min-h-[420px] sm:pb-10 sm:pt-16 md:min-h-[480px] md:justify-center md:py-24">
           <div className="grid gap-8">
             {/* Left: Hero Content */}
-            <div className="max-w-2xl">
+            <div className="max-w-2xl min-w-0">
               {/* Breadcrumb */}
-              <nav className="flex items-center gap-2 text-sm font-semibold text-white/60 mb-5">
+              <nav className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-semibold text-white/60 mb-4 sm:mb-5">
                 <Link href="/" className="hover:text-white transition-colors">Home</Link>
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -787,7 +787,7 @@ function TourismResults() {
               </div>
               {mappablePlaces.length > 0 ? (
                 <div className="rounded-2xl overflow-hidden border border-white/15 shadow-[0_8px_40px_rgba(0,0,0,0.6)]">
-                  <div className="relative h-[400px] w-full sm:h-[450px]">
+                  <div className="relative h-[280px] w-full sm:h-[380px] md:h-[440px]">
                     <TourismMap
                       places={mappablePlaces}
                       centerLat={getVerifiedTourismCoordinates(mappablePlaces[0])?.lat}
@@ -824,7 +824,7 @@ function TourismResults() {
                 </Link>
               </div>
               {filteredPlaces.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
                   {filteredPlaces.slice(0, 5).map((place) => (
                     <PlaceCard
                       key={place.id}
@@ -904,7 +904,7 @@ function TourismResults() {
                     className="object-cover"
                   />
                 </div>
-                <div className="flex flex-1 flex-col p-6">
+                <div className="flex flex-1 flex-col p-4 sm:p-6">
                   <span className="inline-flex w-fit rounded-full border border-teal-700/15 bg-teal-700/5 px-3 py-1 text-xs font-bold uppercase tracking-wider text-teal-800">
                     Published travel packages
                   </span>
@@ -912,7 +912,7 @@ function TourismResults() {
                   <p className="mt-2 text-sm leading-6 text-slate-600">
                     Check the package page for current listings. Inclusions, prices, and availability vary by package.
                   </p>
-                  <ul className="mt-4 grid grid-cols-2 gap-2 text-xs font-semibold text-slate-700 sm:text-sm">
+                  <ul className="mt-4 grid grid-cols-1 min-[380px]:grid-cols-2 gap-2 text-xs font-semibold text-slate-700 sm:text-sm">
                     <li className="rounded-lg bg-white px-3 py-2">Package options</li>
                     <li className="rounded-lg bg-white px-3 py-2">Travel add-ons</li>
                     <li className="rounded-lg bg-white px-3 py-2">Availability details</li>
@@ -939,7 +939,7 @@ function TourismResults() {
                     className="object-contain"
                   />
                 </div>
-                <div className="flex flex-1 flex-col p-6">
+                <div className="flex flex-1 flex-col p-4 sm:p-6">
                   <span className="inline-flex w-fit rounded-full border border-orange-400/30 bg-orange-400/10 px-3 py-1 text-xs font-bold text-orange-200">
                     Transport listing · details not independently verified
                   </span>
@@ -947,7 +947,7 @@ function TourismResults() {
                   <p className="mt-2 text-sm leading-6 text-white/75">
                     Route coverage, provider approval, and current availability have not been independently verified. Confirm details before booking.
                   </p>
-                  <ul className="mt-4 grid grid-cols-2 gap-2 text-xs font-semibold text-white/80 sm:text-sm">
+                  <ul className="mt-4 grid grid-cols-1 min-[380px]:grid-cols-2 gap-2 text-xs font-semibold text-white/80 sm:text-sm">
                     <li className="rounded-lg border border-white/10 bg-white/5 px-3 py-2">Inter-city trips</li>
                     <li className="rounded-lg border border-white/10 bg-white/5 px-3 py-2">Airport transfers</li>
                     <li className="rounded-lg border border-white/10 bg-white/5 px-3 py-2">Railway pickup</li>

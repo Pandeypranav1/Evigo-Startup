@@ -183,7 +183,7 @@ export default function AdminComboPacksPage() {
               <span className="rounded-full bg-cyan-500/20 px-3 py-1 text-xs font-bold text-cyan-300 border border-cyan-500/30">
                 🛡️ Platform Management
               </span>
-              <span className="text-xs text-zinc-400 font-mono">admin: {user.email}</span>
+              <span className="text-xs text-zinc-400 font-mono break-all">admin: {user.email}</span>
             </div>
             <h1 className="text-3xl font-black text-white">Combo Packages Administration</h1>
             <p className="text-sm text-zinc-400 mt-1">
@@ -208,7 +208,7 @@ export default function AdminComboPacksPage() {
         </div>
 
         {/* Metrics Row */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 my-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 my-8">
           <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-md">
             <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Total Packages</div>
             <div className="text-3xl font-black text-white mt-1">{comboPacks.length}</div>
@@ -243,7 +243,7 @@ export default function AdminComboPacksPage() {
         </div>
 
         {/* Tab Toggle */}
-        <div className="flex items-center gap-3 border-b border-white/10 pb-4 mb-8">
+        <div className="flex flex-wrap items-center gap-3 border-b border-white/10 pb-4 mb-8">
           <button
             onClick={() => setActiveTab("packs")}
             className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition-all border ${
@@ -422,7 +422,7 @@ export default function AdminComboPacksPage() {
         {/* Create Combo Modal */}
         {isCreateModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
-            <div className="relative my-8 w-full max-w-2xl rounded-3xl border border-white/20 bg-[#0d091e] p-6 sm:p-8 text-white shadow-2xl">
+            <div className="relative my-auto w-full max-w-2xl max-h-[90dvh] overflow-y-auto overscroll-contain rounded-3xl border border-white/20 bg-[#0d091e] p-5 sm:p-8 text-white shadow-2xl">
               <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
                 <h2 className="text-xl font-black text-white flex items-center gap-2">
                   <span>🎁</span> Create New Combo Package

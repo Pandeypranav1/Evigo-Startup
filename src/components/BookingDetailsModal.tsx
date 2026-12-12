@@ -75,7 +75,7 @@ export function BookingDetailsModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-xl rounded-3xl bg-[#120b22] border border-white/15 p-6 sm:p-8 shadow-2xl text-white max-h-[90vh] overflow-y-auto">
+      <div className="relative w-full max-w-xl rounded-3xl bg-[#120b22] border border-white/15 p-4 sm:p-8 shadow-2xl text-white max-h-[90dvh] overflow-y-auto overscroll-contain">
         {/* Header */}
         <div className="flex items-start justify-between pb-4 border-b border-white/10 mb-6">
           <div>
@@ -139,9 +139,9 @@ export function BookingDetailsModal({
               </div>
             </div>
           ) : (
-            <div className="relative flex items-center justify-between">
+            <div className="relative grid grid-cols-2 gap-4 sm:flex sm:items-center sm:justify-between sm:gap-0">
               {/* Connecting line */}
-              <div className="absolute top-4 left-6 right-6 h-0.5 bg-white/10 -z-0" />
+              <div className="hidden sm:block absolute top-4 left-6 right-6 h-0.5 bg-white/10 -z-0" />
 
               {/* Step 1: Request Sent */}
               <div className="flex flex-col items-center text-center relative z-10">

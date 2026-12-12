@@ -166,7 +166,7 @@ export default function ContactPage() {
           </section>
 
           <section aria-label="Contact Evigo" className="mx-auto grid w-full max-w-[1000px] flex-1 content-start gap-5 md:grid-cols-[0.94fr_1fr] md:gap-6">
-            <div className="relative isolate min-h-[376px] overflow-hidden rounded-[1.45rem] bg-gradient-to-br from-violet-700 via-indigo-700 to-[#333b80] p-6 text-white shadow-[0_18px_42px_rgba(73,48,150,0.2)] sm:p-7">
+            <div className="relative isolate min-h-[300px] md:min-h-[376px] overflow-hidden rounded-[1.45rem] bg-gradient-to-br from-violet-700 via-indigo-700 to-[#333b80] p-5 text-white shadow-[0_18px_42px_rgba(73,48,150,0.2)] sm:p-7">
               <div aria-hidden="true" className="absolute inset-x-0 bottom-0 z-0 h-[42%]">
                 <Image
                   src="/images/districts/05_Nalanda.jpg"
@@ -233,11 +233,11 @@ export default function ContactPage() {
             </div>
 
             <form
-              className="flex min-h-[376px] flex-col gap-2.5 rounded-[1.45rem] border border-white/80 bg-white/75 p-6 shadow-[0_18px_42px_rgba(63,47,122,0.11)] backdrop-blur-xl"
+              className="flex min-h-0 md:min-h-[376px] flex-col gap-2.5 rounded-[1.45rem] border border-white/80 bg-white/75 p-5 sm:p-6 shadow-[0_18px_42px_rgba(63,47,122,0.11)] backdrop-blur-xl"
               onSubmit={handleSubmit}
             >
               <div>
-                <h2 className="text-[26px] font-extrabold leading-tight tracking-tight text-[#17203b]">Send a Message</h2>
+                <h2 className="text-2xl sm:text-[26px] font-extrabold leading-tight tracking-tight text-[#17203b]">Send a Message</h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-600">Tell us how we can help you. Our team usually replies within 24 hours.</p>
               </div>
 

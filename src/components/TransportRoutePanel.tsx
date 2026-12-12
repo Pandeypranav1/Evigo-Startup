@@ -202,7 +202,7 @@ export function TransportRoutePanel({ booking }: { booking: Booking }) {
           <h4 className="mt-1 text-lg font-black text-white">Route Planning & Live Navigation</h4>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={handleRecalculate}
@@ -229,7 +229,7 @@ export function TransportRoutePanel({ booking }: { booking: Booking }) {
 
       {/* ── Map Search Bar ── */}
       <div className="my-4 rounded-xl border border-white/10 bg-white/[0.04] p-3">
-        <form onSubmit={handleSearchSubmit} className="flex gap-2">
+        <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row gap-2">
           <div className="relative flex-1">
             <input
               type="text"
@@ -292,8 +292,8 @@ export function TransportRoutePanel({ booking }: { booking: Booking }) {
       <div className="mb-4 rounded-xl border border-white/10 bg-white/[0.02] p-3 text-xs">
         <div className="flex flex-col sm:flex-row items-center gap-3">
           <div className="flex-1 space-y-2 w-full">
-            <div className="flex items-center gap-2">
-              <span className="text-emerald-400 font-bold">📍 Pickup:</span>
+            <div className="flex flex-col min-[380px]:flex-row items-stretch min-[380px]:items-center gap-1.5 min-[380px]:gap-2">
+              <span className="text-emerald-400 font-bold shrink-0">📍 Pickup:</span>
               <input
                 type="text"
                 value={pickupInput}
@@ -301,8 +301,8 @@ export function TransportRoutePanel({ booking }: { booking: Booking }) {
                 className="flex-1 rounded-lg border border-white/15 bg-black/30 px-2.5 py-1.5 text-xs text-white outline-none focus:border-emerald-400"
               />
             </div>
-            <div className="flex items-center gap-2">
-              <span className="text-rose-400 font-bold">🏁 Drop:</span>
+            <div className="flex flex-col min-[380px]:flex-row items-stretch min-[380px]:items-center gap-1.5 min-[380px]:gap-2">
+              <span className="text-rose-400 font-bold shrink-0">🏁 Drop:</span>
               <input
                 type="text"
                 value={dropInput}
@@ -325,7 +325,7 @@ export function TransportRoutePanel({ booking }: { booking: Booking }) {
       </div>
 
       {/* ── Traffic Status Banner (Rule: NEVER show fake traffic) ── */}
-      <div className="mb-4 rounded-xl border border-white/10 bg-white/[0.04] p-3 flex items-center justify-between text-xs">
+      <div className="mb-4 rounded-xl border border-white/10 bg-white/[0.04] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
         {routeData?.isTrafficAware ? (
           <div className="flex items-center gap-2 text-amber-300">
             <span className="text-base">🚥</span>

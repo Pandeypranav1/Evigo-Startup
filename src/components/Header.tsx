@@ -211,14 +211,37 @@ export function Header() {
   }, [pathname]);
 
   useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 1280) {
+        setMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
     if (menuOpen) {
       document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
     }
 
     return () => {
       document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
     };
   }, [menuOpen]);
 
@@ -236,23 +259,23 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-[70] w-full border-b border-white/10 bg-[#192337] shadow-[0_4px_18px_rgba(8,15,30,0.18)]">
-        <PageContainer className="flex min-h-[72px] items-center justify-between gap-4 py-2">
+        <PageContainer className="flex min-h-[68px] sm:min-h-[72px] items-center justify-between gap-2 sm:gap-4 py-2">
           {/* Evigo brand */}
           <Link
             href="/"
             className="group flex shrink-0 items-center gap-2"
             aria-label="Evigo Home"
           >
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 text-xl font-black text-white shadow-md shadow-violet-900/30 transition-transform group-hover:scale-105">
+            <span className="grid h-9 w-9 sm:h-10 sm:w-10 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 text-lg sm:text-xl font-black text-white shadow-md shadow-violet-900/30 transition-transform group-hover:scale-105">
               E
             </span>
-            <span className="text-2xl font-black tracking-tight text-white">
+            <span className="text-xl sm:text-2xl font-black tracking-tight text-white">
               Evigo
             </span>
           </Link>
 
           {/* Desktop navigation */}
-          <nav className="hidden min-w-0 flex-1 items-center justify-center gap-2 xl:flex 2xl:gap-4">
+          <nav className="hidden min-w-0 flex-1 items-center justify-center gap-3 xl:flex 2xl:gap-5">
             <NavLink href="/">Home</NavLink>
             <NavLink href="/combo-packs">Combo Packs</NavLink>
             <NavLink href="/events">Events &amp; Services</NavLink>
@@ -271,13 +294,13 @@ export function Header() {
               <>
                 <Link
                   href="/login"
-                  className="rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm font-bold text-white transition hover:border-white/30 hover:bg-white/15"
+                  className="rounded-xl border border-white/15 bg-white/10 px-3.5 py-2 text-sm font-bold text-white transition hover:border-white/30 hover:bg-white/15 2xl:px-4 2xl:py-2.5"
                 >
                   Login
                 </Link>
                 <Link
                   href="/explore"
-                  className="whitespace-nowrap rounded-xl bg-[#ff6b00] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#ed5e00] 2xl:px-5"
+                  className="whitespace-nowrap rounded-xl bg-[#ff6b00] px-3.5 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-[#ed5e00] 2xl:px-5 2xl:py-2.5"
                 >
                   Book a Service
                 </Link>
@@ -286,7 +309,7 @@ export function Header() {
               <>
                 <Link
                   href="/explore"
-                  className="whitespace-nowrap rounded-xl bg-[#ff6b00] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#ed5e00] 2xl:px-5"
+                  className="whitespace-nowrap rounded-xl bg-[#ff6b00] px-3.5 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-[#ed5e00] 2xl:px-5 2xl:py-2.5"
                 >
                   Book a Service
                 </Link>
@@ -300,7 +323,7 @@ export function Header() {
           </div>
 
           {/* Mobile search and menu */}
-          <div className="ml-auto flex shrink-0 items-center gap-2 xl:hidden">
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2 xl:hidden">
             <Link
               href="/explore"
               aria-label="Search services"
@@ -345,8 +368,9 @@ export function Header() {
 
       {/* Mobile overlay */}
       <div
+        aria-hidden={!menuOpen}
         onClick={() => setMenuOpen(false)}
-        className={`fixed inset-0 z-[75] bg-slate-900/40 backdrop-blur-sm transition-opacity xl:hidden ${menuOpen
+        className={`fixed inset-0 z-[75] bg-slate-900/45 backdrop-blur-sm transition-opacity duration-300 xl:hidden ${menuOpen
           ? "pointer-events-auto opacity-100"
           : "pointer-events-none opacity-0"
           }`}
@@ -355,11 +379,13 @@ export function Header() {
       {/* Mobile navigation panel */}
       <aside
         id="evigo-mobile-menu"
-        className={`fixed right-0 top-0 z-[80] flex h-dvh w-[min(360px,90vw)] flex-col border-l border-slate-200 bg-white shadow-2xl transition-transform duration-300 xl:hidden ${menuOpen ? "translate-x-0" : "translate-x-full"
+        aria-label="Mobile navigation"
+        aria-hidden={!menuOpen}
+        className={`fixed right-0 top-0 z-[80] flex h-dvh max-h-dvh w-[min(360px,90vw)] flex-col overflow-hidden border-l border-slate-200 bg-white shadow-2xl transition-transform duration-300 ease-out xl:hidden ${menuOpen ? "translate-x-0 visible" : "translate-x-full invisible pointer-events-none"
           }`}
       >
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-5">
-          <Link href="/" className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center justify-between border-b border-slate-100 px-4 py-4 sm:px-5 sm:py-5">
+          <Link href="/" onClick={() => setMenuOpen(false)} className="flex items-center gap-2">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 font-black text-white">
               E
             </span>
@@ -369,32 +395,33 @@ export function Header() {
           </Link>
 
           <button
+            type="button"
             onClick={() => setMenuOpen(false)}
             aria-label="Close navigation"
-            className="grid h-9 w-9 place-items-center rounded-full bg-slate-100 text-xl text-slate-600 hover:bg-slate-200"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-slate-100 text-xl text-slate-600 transition hover:bg-slate-200"
           >
             ×
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-5 py-5">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5 sm:py-5">
           {user && (
-            <div className="mb-5 flex items-center gap-3 rounded-2xl border border-indigo-100 bg-indigo-50 p-3">
+            <div className="mb-4 flex items-center gap-3 rounded-2xl border border-indigo-100 bg-indigo-50 p-3">
               {user.profileImage ? (
                 <img
                   src={user.profileImage}
                   alt="Profile"
-                  className="h-11 w-11 rounded-full object-cover"
+                  className="h-10 w-10 shrink-0 rounded-full object-cover"
                 />
               ) : (
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-violet-600 to-cyan-500 font-bold text-white">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet-600 to-cyan-500 font-bold text-white">
                   {user.email
                     ? user.email.charAt(0).toUpperCase()
                     : "U"}
                 </span>
               )}
-              <div className="min-w-0">
-                <p className="text-xs font-bold uppercase tracking-wider text-indigo-600">
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-indigo-600">
                   {role === "provider" ? "Service Partner" : "Client"}
                 </p>
                 <p className="truncate text-sm font-semibold text-slate-800">
@@ -413,12 +440,12 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className={`flex items-center justify-between rounded-xl px-4 py-3.5 text-sm font-semibold transition ${active
+                  className={`flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold transition ${active
                     ? "bg-indigo-50 text-indigo-700"
                     : "text-slate-700 hover:bg-slate-50"
                     }`}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
                   <span className="text-slate-400">→</span>
                 </Link>
               );
@@ -432,9 +459,10 @@ export function Header() {
                     : "/dashboard"
                     }#profile`}
                   onClick={() => setMenuOpen(false)}
-                  className="block rounded-xl px-4 py-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                  className="flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
                 >
-                  My Profile
+                  <span>My Profile</span>
+                  <span className="text-slate-400">→</span>
                 </Link>
 
                 <Link
@@ -443,20 +471,21 @@ export function Header() {
                     : "/dashboard"
                     }#bookings`}
                   onClick={() => setMenuOpen(false)}
-                  className="block rounded-xl px-4 py-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                  className="flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
                 >
-                  My Bookings
+                  <span>My Bookings</span>
+                  <span className="text-slate-400">→</span>
                 </Link>
               </>
             )}
           </nav>
         </div>
 
-        <div className="space-y-3 border-t border-slate-100 p-5">
+        <div className="shrink-0 space-y-2.5 border-t border-slate-100 bg-white p-4 sm:p-5">
           <Link
             href="/explore"
             onClick={() => setMenuOpen(false)}
-            className="flex w-full items-center justify-center rounded-xl bg-orange-500 px-5 py-3.5 text-sm font-bold text-white hover:bg-orange-600"
+            className="flex min-h-[44px] w-full items-center justify-center rounded-xl bg-orange-500 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-orange-600"
           >
             Book a Service
           </Link>
@@ -465,14 +494,15 @@ export function Header() {
             <Link
               href="/login"
               onClick={() => setMenuOpen(false)}
-              className="flex w-full items-center justify-center rounded-xl border border-slate-200 px-5 py-3.5 text-sm font-bold text-slate-800 hover:bg-slate-50"
+              className="flex min-h-[44px] w-full items-center justify-center rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-bold text-slate-800 transition hover:bg-slate-50"
             >
               Login
             </Link>
           ) : (
             <button
+              type="button"
               onClick={handleSignOut}
-              className="w-full rounded-xl border border-red-100 bg-red-50 px-5 py-3.5 text-sm font-bold text-red-600 hover:bg-red-100"
+              className="min-h-[44px] w-full rounded-xl border border-red-100 bg-red-50 px-5 py-2.5 text-sm font-bold text-red-600 transition hover:bg-red-100"
             >
               Sign Out
             </button>
@@ -482,7 +512,7 @@ export function Header() {
             <Link
               href="/partner"
               onClick={() => setMenuOpen(false)}
-              className="flex w-full items-center justify-center rounded-xl bg-indigo-50 px-5 py-3.5 text-sm font-bold text-indigo-700 hover:bg-indigo-100"
+              className="flex min-h-[44px] w-full items-center justify-center rounded-xl bg-indigo-50 px-5 py-2.5 text-sm font-bold text-indigo-700 transition hover:bg-indigo-100"
             >
               Become a Partner
             </Link>

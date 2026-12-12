@@ -1075,7 +1075,7 @@ export default function ProviderDashboard() {
             PROVIDER PROFILE HEADER
         ====================================================== */}
 
-        <div id="profile" className="relative rounded-3xl border border-zinc-200 bg-[#0f0a1e] text-white p-6 sm:p-8 overflow-hidden shadow-2xl">
+        <div id="profile" className="relative rounded-3xl border border-zinc-200 bg-[#0f0a1e] text-white p-4 sm:p-8 overflow-hidden shadow-2xl">
           <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-violet-600/20 blur-[80px] pointer-events-none" />
 
           <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-cyan-600/20 blur-[80px] pointer-events-none" />
@@ -1152,7 +1152,7 @@ export default function ProviderDashboard() {
 
                   <span>•</span>
 
-                  <span className="text-zinc-300 font-mono">
+                  <span className="text-zinc-300 font-mono break-all">
                     ✉️ {user.email}
                   </span>
                 </div>
@@ -1258,7 +1258,7 @@ export default function ProviderDashboard() {
             SUMMARY METRICS
         ====================================================== */}
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-8">
           <div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
             <div className="text-xs font-bold text-zinc-500 uppercase tracking-wider">
               Total Bookings
@@ -1685,7 +1685,7 @@ export default function ProviderDashboard() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-zinc-200/70 border border-zinc-300/60 self-start sm:self-auto">
+            <div className="flex flex-wrap items-center gap-1.5 max-w-full p-1 rounded-2xl bg-zinc-200/70 border border-zinc-300/60 self-start sm:self-auto">
               {(
                 [
                   {
@@ -1938,7 +1938,7 @@ export default function ProviderDashboard() {
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-2 text-xs text-zinc-600 mb-3 p-3 rounded-2xl bg-zinc-50 border border-zinc-200/60 font-medium">
+                      <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-2 text-xs text-zinc-600 mb-3 p-3 rounded-2xl bg-zinc-50 border border-zinc-200/60 font-medium">
                         {customerPhone && (
                           <div>
                             <span className="text-[10px] text-zinc-400 uppercase font-bold block">
@@ -2220,7 +2220,7 @@ export default function ProviderDashboard() {
 
             {/* Profile Photo Upload Section */}
 
-            <div className="mb-6 p-4 rounded-2xl bg-zinc-50 border border-zinc-200/60 flex items-center gap-4">
+            <div className="mb-6 p-4 rounded-2xl bg-zinc-50 border border-zinc-200/60 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
               <div className="relative shrink-0">
                 {avatarUrl ? (
                   <img
@@ -2459,7 +2459,7 @@ export default function ProviderDashboard() {
 
       {selectedRejectComboItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-          <div className="w-full max-w-md bg-white rounded-3xl p-6 shadow-2xl border border-zinc-100">
+          <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain bg-white rounded-3xl p-5 sm:p-6 shadow-2xl border border-zinc-100">
             <div className="flex items-center gap-3 text-red-600 mb-3">
               <span className="text-2xl">
                 ⚠️

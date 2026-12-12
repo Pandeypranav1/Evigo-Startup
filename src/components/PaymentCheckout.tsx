@@ -831,7 +831,7 @@ export default function PaymentCheckout({
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-[24px] border border-zinc-200 bg-white p-6 shadow-2xl">
+      <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain rounded-[24px] border border-zinc-200 bg-white p-5 sm:p-6 shadow-2xl">
         {/* ======================================================
             INITIATING
         ====================================================== */}
